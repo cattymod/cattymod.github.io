@@ -575,196 +575,14 @@
 
       cards.forEach(card => observer.observe(card));
     });
-
-// ==========================================
-// Try it dropdown (Fixed portal)
-// ==========================================
-
-let tryItPlaceholder = null;
-let tryItOriginalStyle = null;
-let tryItPosition = null;
-
-function getTryItElements() {
-  const wrapper = document.querySelector('.try-it-wrapper');
-  const menu = document.getElementById('tryItMenu');
-
-  if (!wrapper || !menu) return null;
-
-  return {
-    wrapper,
-    button: wrapper.querySelector('.try-it-dropdown-button'),
-    menu
-  };
-}
-
-function positionTryItMenu() {
-  const elements = getTryItElements();
-
-  if (!elements || !tryItPosition) return;
-
-  const { wrapper, menu } = elements;
-  const rect = wrapper.getBoundingClientRect();
-
-  let left = rect.left + tryItPosition.offsetX;
-
-  left = Math.max(
-    8,
-    Math.min(left, window.innerWidth - tryItPosition.width - 8)
-  );
-
-  menu.style.setProperty('position', 'fixed', 'important');
-  menu.style.setProperty('left', `${left}px`, 'important');
-  menu.style.setProperty('top', `${rect.top + tryItPosition.offsetY}px`, 'important');
-  menu.style.setProperty('width', `${tryItPosition.width}px`, 'important');
-  menu.style.setProperty('right', 'auto', 'important');
-  menu.style.setProperty('bottom', 'auto', 'important');
-  menu.style.setProperty('z-index', '2147483647', 'important');
-}
-
-function openTryItMenu() {
-  const elements = getTryItElements();
-  if (!elements) return;
-
-  const { wrapper, button, menu } = elements;
-
-  if (wrapper.classList.contains('open')) return;
-
-  // Save the menu's original position in the HTML
-  tryItPlaceholder = document.createComment('Try it menu location');
-  menu.parentNode.insertBefore(tryItPlaceholder, menu);
-
-  tryItOriginalStyle = menu.getAttribute('style');
-
-  // Activate the open-state CSS before measuring
-  wrapper.classList.add('open');
-
-  const wrapperRect = wrapper.getBoundingClientRect();
-  const menuRect = menu.getBoundingClientRect();
-
-  tryItPosition = {
-    offsetX: menuRect.left - wrapperRect.left,
-    offsetY: menuRect.top - wrapperRect.top,
-    width: menuRect.width || wrapperRect.width
-  };
-
-  // Preserve the menu's existing appearance
-  const computed = window.getComputedStyle(menu);
-
-  for (const property of computed) {
-    menu.style.setProperty(
-      property,
-      computed.getPropertyValue(property)
-    );
-  }
-
-  // Move it outside the clipped hero section
-  document.body.appendChild(menu);
-
-  menu.classList.add('portal-open');
-
-  // Explicitly make the menu visible
-  menu.style.setProperty('display', 'block', 'important');
-  menu.style.setProperty('visibility', 'visible', 'important');
-  menu.style.setProperty('opacity', '1', 'important');
-  menu.style.setProperty('pointer-events', 'auto', 'important');
-  menu.style.setProperty('transform', 'none', 'important');
-
-  button.setAttribute('aria-expanded', 'true');
-
-  positionTryItMenu();
-
-  window.addEventListener('resize', positionTryItMenu);
-  window.addEventListener('scroll', positionTryItMenu, true);
-}
-
-function closeTryItMenu() {
-  const elements = getTryItElements();
-  if (!elements) return;
-
-  const { wrapper, button, menu } = elements;
-
-  wrapper.classList.remove('open');
-  button.setAttribute('aria-expanded', 'false');
-
-  menu.classList.remove('portal-open');
-
-  window.removeEventListener('resize', positionTryItMenu);
-  window.removeEventListener('scroll', positionTryItMenu, true);
-
-  // Restore the original HTML location
-  if (tryItPlaceholder && tryItPlaceholder.parentNode) {
-    tryItPlaceholder.parentNode.insertBefore(
-      menu,
-      tryItPlaceholder
-    );
-
-    tryItPlaceholder.remove();
-  }
-
-  // Restore original inline styles
-  if (tryItOriginalStyle === null) {
-    menu.removeAttribute('style');
-  } else {
-    menu.setAttribute('style', tryItOriginalStyle);
-  }
-
-  tryItPlaceholder = null;
-  tryItOriginalStyle = null;
-  tryItPosition = null;
-}
-
-function toggleTryItDropdown(event) {
-  event.stopPropagation();
-
-  const elements = getTryItElements();
-  if (!elements) return;
-
-  if (elements.wrapper.classList.contains('open')) {
-    closeTryItMenu();
-  } else {
-    openTryItMenu();
-  }
-}
-
-// Close when clicking outside
-document.addEventListener('click', (event) => {
-  const elements = getTryItElements();
-
-  if (!elements || !elements.wrapper.classList.contains('open')) return;
-
-  if (
-    !elements.wrapper.contains(event.target) &&
-    !elements.menu.contains(event.target)
-  ) {
-    closeTryItMenu();
-  }
-});
-
-// Close with Escape
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape') return;
-
-  const elements = getTryItElements();
-
-  if (!elements || !elements.wrapper.classList.contains('open')) return;
-
-  closeTryItMenu();
-  elements.button.focus();
-});
-
-// Close after selecting an option
-document.addEventListener('click', (event) => {
-  if (event.target.closest('.try-it-option')) {
-    closeTryItMenu();
-  }
-});
     
-  </script>
+</script>
 
+  
 <script>
 (() => {
     let menuPlaceholder = null;
-    let originalMenuStyle = "";
+    let originalMenuStyle = null;
     let isOpen = false;
     let currentAnimation = null;
 
@@ -774,6 +592,33 @@ document.addEventListener('click', (event) => {
             button: document.querySelector(".try-it-dropdown-button"),
             menu: document.getElementById("tryItMenu")
         };
+    }
+
+    // Always position the menu below the dropdown button.
+    function positionTryItMenu() {
+        const { wrapper, button, menu } = getTryItElements();
+
+        if (!wrapper || !button || !menu || !isOpen) return;
+
+        const buttonRect = button.getBoundingClientRect();
+        const wrapperRect = wrapper.getBoundingClientRect();
+        const menuWidth = menu.getBoundingClientRect().width;
+
+        // Align the menu with the Try it out button group.
+        let left = wrapperRect.left;
+
+        // Keep the menu inside the screen horizontally.
+        left = Math.max(
+            8,
+            Math.min(left, window.innerWidth - menuWidth - 8)
+        );
+
+        menu.style.setProperty("position", "fixed", "important");
+        menu.style.setProperty("top", `${buttonRect.bottom + 8}px`, "important");
+        menu.style.setProperty("left", `${left}px`, "important");
+        menu.style.setProperty("right", "auto", "important");
+        menu.style.setProperty("bottom", "auto", "important");
+        menu.style.setProperty("z-index", "2147483647", "important");
     }
 
     function animateMenu(menu, opening, onFinished) {
@@ -823,13 +668,13 @@ document.addEventListener('click', (event) => {
 
         isOpen = true;
 
-        // Remember the menu's original location and styles.
+        // Remember the menu's original location.
         menuPlaceholder = document.createComment("Try It menu position");
         menu.parentNode.insertBefore(menuPlaceholder, menu);
 
-        originalMenuStyle = menu.getAttribute("style") || "";
+        originalMenuStyle = menu.getAttribute("style");
 
-        // Activate the original open CSS state before measuring.
+        // Activate the open CSS state.
         wrapper.classList.add("open");
 
         menu.style.setProperty("display", "block", "important");
@@ -837,11 +682,7 @@ document.addEventListener('click', (event) => {
         menu.style.setProperty("opacity", "1", "important");
         menu.style.setProperty("pointer-events", "auto", "important");
 
-        // Measure the menu in its original position.
-        const rect = menu.getBoundingClientRect();
-        const width = rect.width;
-
-        // Capture its computed appearance.
+        // Capture the menu's appearance before moving it.
         const computed = getComputedStyle(menu);
         const styles = [];
 
@@ -865,24 +706,16 @@ document.addEventListener('click', (event) => {
             ]);
         }
 
-        // Move the menu outside the clipped hero.
+        // Move the menu outside the clipped hero section.
         document.body.appendChild(menu);
 
-        // Preserve its appearance after moving it.
+        // Preserve its appearance.
         styles.forEach(([property, value, priority]) => {
             menu.style.setProperty(property, value, priority);
         });
 
-        // Position it exactly where it was before.
         menu.style.setProperty("position", "fixed", "important");
-        menu.style.setProperty("top", rect.top + "px", "important");
-        menu.style.setProperty("left", rect.left + "px", "important");
-        menu.style.setProperty("right", "auto", "important");
-        menu.style.setProperty("bottom", "auto", "important");
-        menu.style.setProperty("width", width + "px", "important");
         menu.style.setProperty("z-index", "2147483647", "important");
-
-        // Ensure it is visible and interactive.
         menu.style.setProperty("display", "block", "important");
         menu.style.setProperty("visibility", "visible", "important");
         menu.style.setProperty("opacity", "1", "important");
@@ -890,10 +723,16 @@ document.addEventListener('click', (event) => {
 
         menu.classList.add("portal-open");
 
+        // Position below the dropdown button.
+        positionTryItMenu();
+
+        // Keep the menu positioned correctly.
+        window.addEventListener("resize", positionTryItMenu);
+        window.addEventListener("scroll", positionTryItMenu, true);
+
         // Opening animation.
         animateMenu(menu, true);
 
-        // Update accessibility state.
         button.setAttribute("aria-expanded", "true");
     }
 
@@ -902,22 +741,22 @@ document.addEventListener('click', (event) => {
 
         if (!wrapper || !menu) return;
 
-        // Put the menu back in its original location.
         if (menuPlaceholder && menuPlaceholder.parentNode) {
             menuPlaceholder.parentNode.insertBefore(
                 menu,
                 menuPlaceholder
             );
+
             menuPlaceholder.remove();
         }
 
         menuPlaceholder = null;
 
-        // Restore its original inline styles.
-        if (originalMenuStyle) {
-            menu.setAttribute("style", originalMenuStyle);
-        } else {
+        // Restore original inline styles.
+        if (originalMenuStyle === null) {
             menu.removeAttribute("style");
+        } else {
+            menu.setAttribute("style", originalMenuStyle);
         }
 
         menu.classList.remove("portal-open");
@@ -927,17 +766,15 @@ document.addEventListener('click', (event) => {
             button.setAttribute("aria-expanded", "false");
         }
 
-        isOpen = false;
+        originalMenuStyle = null;
     }
 
     function closeTryItMenu() {
-        const { menu } = getTryItElements();
+        const { wrapper, button, menu } = getTryItElements();
 
         if (!menu || !isOpen) return;
 
         isOpen = false;
-
-        const { wrapper, button } = getTryItElements();
 
         if (wrapper) wrapper.classList.remove("open");
 
@@ -945,7 +782,10 @@ document.addEventListener('click', (event) => {
             button.setAttribute("aria-expanded", "false");
         }
 
-        // Animate first, then restore the original menu.
+        window.removeEventListener("resize", positionTryItMenu);
+        window.removeEventListener("scroll", positionTryItMenu, true);
+
+        // Animate first, then restore the menu.
         animateMenu(menu, false, () => {
             restoreTryItMenu();
         });
@@ -961,7 +801,7 @@ document.addEventListener('click', (event) => {
         }
     }
 
-    // Close when clicking outside the dropdown.
+    // Close when clicking outside.
     document.addEventListener("click", (event) => {
         if (!isOpen) return;
 
@@ -977,33 +817,34 @@ document.addEventListener('click', (event) => {
         }
     });
 
-    // Close when pressing Escape.
+    // Close with Escape.
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && isOpen) {
             closeTryItMenu();
+
+            const { button } = getTryItElements();
+            if (button) button.focus();
         }
     });
 
-    // Close after selecting a dropdown option.
+    // Close after selecting an option.
     document.addEventListener("click", (event) => {
         if (!isOpen) return;
 
-        const { menu } = getTryItElements();
-
         if (
-            menu &&
+            event.target instanceof Element &&
             event.target.closest(".try-it-option")
         ) {
             closeTryItMenu();
         }
     });
 
-    // Make the function available to your HTML onclick.
     window.toggleTryItDropdown = toggleTryItDropdown;
     window.openTryItMenu = openTryItMenu;
     window.closeTryItMenu = closeTryItMenu;
 })();
 </script>
+
 
 </body>
 </html>
