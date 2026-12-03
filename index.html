@@ -83,35 +83,75 @@
                 <span>Try it out</span>
               </a>
 
-              <button
-                type="button"
-                class="try-it-dropdown-button"
-                aria-label="Choose CattyMod version"
-                aria-expanded="false"
-                onclick="toggleTryItDropdown(event)"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m6 9 6 6 6-6"></path>
-                </svg>
-              </button>
 
-              <div class="try-it-menu" id="tryItMenu">
+<!-- Try it out dropdown -->
+<div class="try-it-wrapper">
 
-                <a href="https://beta.cattymod.app" class="try-it-option">
-                  <span>
-                    <strong>🧪 Beta</strong>
-                    <small>Experimental Editor</small>
-                  </span>
-                </a>
+  <a href="https://studio.cattymod.app" class="try-it-main">
+    <img src="https://cattymod.app/assets/tryit-DIDgsSnQ.png" alt="" class="h-7 w-7 rounded">
+    <span>Try it out</span>
+  </a>
 
-                <a href="https://cattymod.app/previous" class="try-it-option">
-                  <span>
-                    <strong>⏮️ Previous</strong>
-                    <small>CattyMod built on Scrooch 3</small>
-                  </span>
-                </a>
+  <button
+    type="button"
+    class="try-it-dropdown-button"
+    aria-label="Choose CattyMod version"
+    aria-expanded="false"
+    aria-controls="tryItMenu"
+    onclick="toggleTryItDropdown(event)"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg"
+      width="18" height="18" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </button>
 
-              </div>
+  <div class="try-it-menu" id="tryItMenu">
+
+    <div class="try-it-section">
+      <div class="try-it-section-title">Studio</div>
+
+      <a href="https://beta.cattymod.app" class="try-it-option">
+        <span>
+          <strong>🧪 CattyMod Beta</strong>
+          <small>Experimental editor</small>
+        </span>
+      </a>
+
+      <a href="https://mirror.cattymod.app" class="try-it-option">
+        <span>
+          <strong>🪞 CattyMod Mirror</strong>
+          <small>Mirror editor</small>
+        </span>
+      </a>
+    </div>
+
+    <div class="try-it-divider"></div>
+
+    <div class="try-it-section">
+      <div class="try-it-section-title">Legacy</div>
+
+      <a href="https://lite.cattymod.app" class="try-it-option">
+        <span>
+          <strong>🪶 CattyMod Lite</strong>
+          <small>Lightweight editor</small>
+        </span>
+      </a>
+
+      <a href="https://cattymod.app/previous" class="try-it-option">
+        <span>
+          <strong>⏪ CattyMod Previous</strong>
+          <small>CattyMod built on Scrooch 3</small>
+        </span>
+      </a>
+    </div>
+
+  </div>
+</div>
+
             </div>
           </div>
 
