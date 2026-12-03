@@ -627,38 +627,61 @@
     });
 
 
-    // ==========================================
-    // Try it dropdown
-    // ==========================================
 
-    function toggleTryItDropdown(event) {
+// ==========================================
+// Try it dropdown
+// ==========================================
 
-      event.stopPropagation();
+function toggleTryItDropdown(event) {
+  event.stopPropagation();
 
-      const wrapper = document.querySelector('.try-it-wrapper');
-      const button = document.querySelector('.try-it-dropdown-button');
+  const wrapper = document.querySelector('.try-it-wrapper');
+  const button = wrapper.querySelector('.try-it-dropdown-button');
 
-      const isOpen = wrapper.classList.toggle('open');
+  const isOpen = wrapper.classList.toggle('open');
 
-      button.setAttribute('aria-expanded', isOpen);
+  button.setAttribute('aria-expanded', String(isOpen));
+}
 
+// Close when clicking outside
+document.addEventListener('click', (event) => {
+  const wrapper = document.querySelector('.try-it-wrapper');
+
+  if (wrapper && !wrapper.contains(event.target)) {
+    wrapper.classList.remove('open');
+
+    const button = wrapper.querySelector('.try-it-dropdown-button');
+    button.setAttribute('aria-expanded', 'false');
+  }
+});
+
+// Close with Escape
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    const wrapper = document.querySelector('.try-it-wrapper');
+
+    if (wrapper) {
+      wrapper.classList.remove('open');
+
+      const button = wrapper.querySelector('.try-it-dropdown-button');
+      button.setAttribute('aria-expanded', 'false');
+
+      button.focus();
     }
+  }
+});
 
-    document.addEventListener('click', (event) => {
+// Close after selecting an option
+document.querySelectorAll('.try-it-option').forEach(option => {
+  option.addEventListener('click', () => {
+    const wrapper = document.querySelector('.try-it-wrapper');
 
-      const wrapper = document.querySelector('.try-it-wrapper');
+    wrapper.classList.remove('open');
 
-      if (wrapper && !wrapper.contains(event.target)) {
-
-        wrapper.classList.remove('open');
-
-        const button = wrapper.querySelector('.try-it-dropdown-button');
-
-        button.setAttribute('aria-expanded', 'false');
-
-      }
-
-    });
+    wrapper.querySelector('.try-it-dropdown-button')
+      .setAttribute('aria-expanded', 'false');
+  });
+});
 
   </script>
 
