@@ -2865,3 +2865,29 @@
     max-width: calc(100vw - 32px);
   }
 }
+
+/* Closed menu */
+.try-it-menu {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    visibility: hidden;
+    transition:
+        opacity 180ms ease,
+        transform 180ms ease,
+        visibility 180ms ease;
+}
+
+/* Open menu */
+.try-it-wrapper.open .try-it-menu,
+.try-it-menu.portal-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+}
+
+/* Accessibility: reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .try-it-menu {
+        transition: none;
+    }
+}
