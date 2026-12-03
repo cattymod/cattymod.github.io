@@ -619,46 +619,119 @@
 
 
 
+
 // ==========================================
-// Try it dropdown
+// Try it dropdown (Portal)
 // ==========================================
+
+let tryItOriginalParent = null;
+let tryItOriginalNextSibling = null;
+let tryItPlaceholder = null;
+
+function positionTryItMenu() {
+  const menu = document.getElementById('tryItMenu');
+  const button = document.querySelector('.try-it-dropdown-button');
+
+  if (!menu || !button || !menu.classList.contains('portal-open')) return;
+
+  const rect = button.getBoundingClientRect();
+
+  menu.style.position = 'fixed';
+  menu.style.top = `${rect.bottom + 8}px`;
+  menu.style.left = `${rect.left}px`;
+  menu.style.zIndex = '2147483647';
+}
+
+function openTryItMenu(wrapper, button, menu) {
+  // Remember where the menu originally belongs
+  if (!tryItPlaceholder) {
+    tryItOriginalParent = menu.parentNode;
+    tryItOriginalNextSibling = menu.nextSibling;
+
+    tryItPlaceholder = document.createComment('Try it menu placeholder');
+    tryItOriginalParent.insertBefore(tryItPlaceholder, menu);
+  }
+
+  // Move menu outside potentially clipping containers
+  document.body.appendChild(menu);
+
+  menu.classList.add('portal-open');
+  wrapper.classList.add('open');
+
+  button.setAttribute('aria-expanded', 'true');
+
+  positionTryItMenu();
+
+  window.addEventListener('resize', positionTryItMenu);
+  window.addEventListener('scroll', positionTryItMenu, true);
+}
+
+function closeTryItMenu(wrapper, button, menu) {
+  wrapper.classList.remove('open');
+  button.setAttribute('aria-expanded', 'false');
+
+  menu.classList.remove('portal-open');
+
+  window.removeEventListener('resize', positionTryItMenu);
+  window.removeEventListener('scroll', positionTryItMenu, true);
+
+  // Restore the menu to its original location
+  if (tryItPlaceholder && tryItPlaceholder.parentNode) {
+    tryItPlaceholder.parentNode.insertBefore(menu, tryItPlaceholder);
+    tryItPlaceholder.remove();
+    tryItPlaceholder = null;
+  }
+
+  menu.style.position = '';
+  menu.style.top = '';
+  menu.style.left = '';
+  menu.style.zIndex = '';
+}
 
 function toggleTryItDropdown(event) {
   event.stopPropagation();
 
   const wrapper = document.querySelector('.try-it-wrapper');
   const button = wrapper.querySelector('.try-it-dropdown-button');
+  const menu = document.getElementById('tryItMenu');
 
-  const isOpen = wrapper.classList.toggle('open');
+  if (!wrapper || !button || !menu) return;
 
-  button.setAttribute('aria-expanded', String(isOpen));
+  if (wrapper.classList.contains('open')) {
+    closeTryItMenu(wrapper, button, menu);
+  } else {
+    openTryItMenu(wrapper, button, menu);
+  }
 }
 
 // Close when clicking outside
 document.addEventListener('click', (event) => {
   const wrapper = document.querySelector('.try-it-wrapper');
+  const menu = document.getElementById('tryItMenu');
 
-  if (wrapper && !wrapper.contains(event.target)) {
-    wrapper.classList.remove('open');
+  if (!wrapper || !menu || !wrapper.classList.contains('open')) return;
 
-    const button = wrapper.querySelector('.try-it-dropdown-button');
-    button.setAttribute('aria-expanded', 'false');
+  if (!wrapper.contains(event.target) && !menu.contains(event.target)) {
+    closeTryItMenu(
+      wrapper,
+      wrapper.querySelector('.try-it-dropdown-button'),
+      menu
+    );
   }
 });
 
 // Close with Escape
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    const wrapper = document.querySelector('.try-it-wrapper');
+  if (event.key !== 'Escape') return;
 
-    if (wrapper) {
-      wrapper.classList.remove('open');
+  const wrapper = document.querySelector('.try-it-wrapper');
+  const menu = document.getElementById('tryItMenu');
 
-      const button = wrapper.querySelector('.try-it-dropdown-button');
-      button.setAttribute('aria-expanded', 'false');
+  if (wrapper && menu && wrapper.classList.contains('open')) {
+    const button = wrapper.querySelector('.try-it-dropdown-button');
 
-      button.focus();
-    }
+    closeTryItMenu(wrapper, button, menu);
+    button.focus();
   }
 });
 
@@ -666,11 +739,15 @@ document.addEventListener('keydown', (event) => {
 document.querySelectorAll('.try-it-option').forEach(option => {
   option.addEventListener('click', () => {
     const wrapper = document.querySelector('.try-it-wrapper');
+    const menu = document.getElementById('tryItMenu');
 
-    wrapper.classList.remove('open');
-
-    wrapper.querySelector('.try-it-dropdown-button')
-      .setAttribute('aria-expanded', 'false');
+    if (wrapper && menu) {
+      closeTryItMenu(
+        wrapper,
+        wrapper.querySelector('.try-it-dropdown-button'),
+        menu
+      );
+    }
   });
 });
 
