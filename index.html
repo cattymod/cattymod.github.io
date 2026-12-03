@@ -587,202 +587,189 @@
       cards.forEach(card => observer.observe(card));
     });
 
+// ==========================================
+// Try it dropdown (Fixed portal)
+// ==========================================
 
-    // ==========================================
-    // Try it dropdown (Portal)
-    // ==========================================
+let tryItPlaceholder = null;
+let tryItOriginalStyle = null;
+let tryItPosition = null;
 
-    let tryItPlaceholder = null;
-    let tryItOriginalStyle = null;
-    let tryItPosition = null;
+function getTryItElements() {
+  const wrapper = document.querySelector('.try-it-wrapper');
+  const menu = document.getElementById('tryItMenu');
 
-    function getTryItElements() {
-      const wrapper = document.querySelector('.try-it-wrapper');
-      const menu = document.getElementById('tryItMenu');
+  if (!wrapper || !menu) return null;
 
-      if (!wrapper || !menu) return null;
+  return {
+    wrapper,
+    button: wrapper.querySelector('.try-it-dropdown-button'),
+    menu
+  };
+}
 
-      return {
-        wrapper,
-        button: wrapper.querySelector('.try-it-dropdown-button'),
-        menu
-      };
-    }
+function positionTryItMenu() {
+  const elements = getTryItElements();
 
-    function positionTryItMenu() {
-      const elements = getTryItElements();
+  if (!elements || !tryItPosition) return;
 
-      if (!elements || !tryItPosition) return;
+  const { wrapper, menu } = elements;
+  const rect = wrapper.getBoundingClientRect();
 
-      const { wrapper, menu } = elements;
+  let left = rect.left + tryItPosition.offsetX;
 
-      if (!menu.classList.contains('portal-open')) return;
+  left = Math.max(
+    8,
+    Math.min(left, window.innerWidth - tryItPosition.width - 8)
+  );
 
-      const wrapperRect = wrapper.getBoundingClientRect();
+  menu.style.setProperty('position', 'fixed', 'important');
+  menu.style.setProperty('left', `${left}px`, 'important');
+  menu.style.setProperty('top', `${rect.top + tryItPosition.offsetY}px`, 'important');
+  menu.style.setProperty('width', `${tryItPosition.width}px`, 'important');
+  menu.style.setProperty('right', 'auto', 'important');
+  menu.style.setProperty('bottom', 'auto', 'important');
+  menu.style.setProperty('z-index', '2147483647', 'important');
+}
 
-      let left = wrapperRect.left + tryItPosition.offsetX;
+function openTryItMenu() {
+  const elements = getTryItElements();
+  if (!elements) return;
 
-      const top = wrapperRect.top + tryItPosition.offsetY;
+  const { wrapper, button, menu } = elements;
 
-      left = Math.max(
-        8,
-        Math.min(
-          left,
-          window.innerWidth - tryItPosition.width - 8
-        )
-      );
+  if (wrapper.classList.contains('open')) return;
 
-      menu.style.position = 'fixed';
-      menu.style.left = `${left}px`;
-      menu.style.top = `${top}px`;
-      menu.style.width = `${tryItPosition.width}px`;
-      menu.style.right = 'auto';
-      menu.style.bottom = 'auto';
-      menu.style.zIndex = '2147483647';
-    }
+  // Save the menu's original position in the HTML
+  tryItPlaceholder = document.createComment('Try it menu location');
+  menu.parentNode.insertBefore(tryItPlaceholder, menu);
 
-    function openTryItMenu() {
-      const elements = getTryItElements();
+  tryItOriginalStyle = menu.getAttribute('style');
 
-      if (!elements) return;
+  // Activate the open-state CSS before measuring
+  wrapper.classList.add('open');
 
-      const { wrapper, button, menu } = elements;
+  const wrapperRect = wrapper.getBoundingClientRect();
+  const menuRect = menu.getBoundingClientRect();
 
-      if (wrapper.classList.contains('open')) return;
+  tryItPosition = {
+    offsetX: menuRect.left - wrapperRect.left,
+    offsetY: menuRect.top - wrapperRect.top,
+    width: menuRect.width || wrapperRect.width
+  };
 
-      // Save the menu's original location
-      tryItPlaceholder = document.createComment('Try it menu location');
-      menu.parentNode.insertBefore(tryItPlaceholder, menu);
+  // Preserve the menu's existing appearance
+  const computed = window.getComputedStyle(menu);
 
-      // Save its original inline style
-      tryItOriginalStyle = menu.getAttribute('style');
+  for (const property of computed) {
+    menu.style.setProperty(
+      property,
+      computed.getPropertyValue(property)
+    );
+  }
 
-      // Activate the original open-state CSS before measuring
-      wrapper.classList.add('open');
+  // Move it outside the clipped hero section
+  document.body.appendChild(menu);
 
-      const wrapperRect = wrapper.getBoundingClientRect();
-      const menuRect = menu.getBoundingClientRect();
-      const computedStyle = window.getComputedStyle(menu);
+  menu.classList.add('portal-open');
 
-      tryItPosition = {
-        offsetX: menuRect.left - wrapperRect.left,
-        offsetY: menuRect.top - wrapperRect.top,
-        width: menuRect.width
-      };
+  // Explicitly make the menu visible
+  menu.style.setProperty('display', 'block', 'important');
+  menu.style.setProperty('visibility', 'visible', 'important');
+  menu.style.setProperty('opacity', '1', 'important');
+  menu.style.setProperty('pointer-events', 'auto', 'important');
+  menu.style.setProperty('transform', 'none', 'important');
 
-      // Preserve computed appearance after moving the menu
-      for (let i = 0; i < computedStyle.length; i++) {
-        const property = computedStyle[i];
+  button.setAttribute('aria-expanded', 'true');
 
-        menu.style.setProperty(
-          property,
-          computedStyle.getPropertyValue(property),
-          computedStyle.getPropertyPriority(property)
-        );
-      }
+  positionTryItMenu();
 
-      // Move menu outside the clipped hero section
-      document.body.appendChild(menu);
+  window.addEventListener('resize', positionTryItMenu);
+  window.addEventListener('scroll', positionTryItMenu, true);
+}
 
-      menu.classList.add('portal-open');
-      menu.style.display = 'block';
+function closeTryItMenu() {
+  const elements = getTryItElements();
+  if (!elements) return;
 
-      button.setAttribute('aria-expanded', 'true');
+  const { wrapper, button, menu } = elements;
 
-      positionTryItMenu();
+  wrapper.classList.remove('open');
+  button.setAttribute('aria-expanded', 'false');
 
-      window.addEventListener('resize', positionTryItMenu);
-      window.addEventListener('scroll', positionTryItMenu, true);
-    }
+  menu.classList.remove('portal-open');
 
-    function closeTryItMenu() {
-      const elements = getTryItElements();
+  window.removeEventListener('resize', positionTryItMenu);
+  window.removeEventListener('scroll', positionTryItMenu, true);
 
-      if (!elements) return;
+  // Restore the original HTML location
+  if (tryItPlaceholder && tryItPlaceholder.parentNode) {
+    tryItPlaceholder.parentNode.insertBefore(
+      menu,
+      tryItPlaceholder
+    );
 
-      const { wrapper, button, menu } = elements;
+    tryItPlaceholder.remove();
+  }
 
-      wrapper.classList.remove('open');
-      button.setAttribute('aria-expanded', 'false');
+  // Restore original inline styles
+  if (tryItOriginalStyle === null) {
+    menu.removeAttribute('style');
+  } else {
+    menu.setAttribute('style', tryItOriginalStyle);
+  }
 
-      menu.classList.remove('portal-open');
+  tryItPlaceholder = null;
+  tryItOriginalStyle = null;
+  tryItPosition = null;
+}
 
-      window.removeEventListener('resize', positionTryItMenu);
-      window.removeEventListener('scroll', positionTryItMenu, true);
+function toggleTryItDropdown(event) {
+  event.stopPropagation();
 
-      // Return menu to its original HTML location
-      if (tryItPlaceholder && tryItPlaceholder.parentNode) {
-        tryItPlaceholder.parentNode.insertBefore(
-          menu,
-          tryItPlaceholder
-        );
+  const elements = getTryItElements();
+  if (!elements) return;
 
-        tryItPlaceholder.remove();
-      }
+  if (elements.wrapper.classList.contains('open')) {
+    closeTryItMenu();
+  } else {
+    openTryItMenu();
+  }
+}
 
-      // Restore original inline styles
-      if (tryItOriginalStyle === null) {
-        menu.removeAttribute('style');
-      } else {
-        menu.setAttribute('style', tryItOriginalStyle);
-      }
+// Close when clicking outside
+document.addEventListener('click', (event) => {
+  const elements = getTryItElements();
 
-      tryItPlaceholder = null;
-      tryItOriginalStyle = null;
-      tryItPosition = null;
-    }
+  if (!elements || !elements.wrapper.classList.contains('open')) return;
 
-    function toggleTryItDropdown(event) {
-      event.stopPropagation();
+  if (
+    !elements.wrapper.contains(event.target) &&
+    !elements.menu.contains(event.target)
+  ) {
+    closeTryItMenu();
+  }
+});
 
-      const elements = getTryItElements();
+// Close with Escape
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
 
-      if (!elements) return;
+  const elements = getTryItElements();
 
-      if (elements.wrapper.classList.contains('open')) {
-        closeTryItMenu();
-      } else {
-        openTryItMenu();
-      }
-    }
+  if (!elements || !elements.wrapper.classList.contains('open')) return;
 
-    // Close when clicking outside the dropdown
-    document.addEventListener('click', (event) => {
-      const elements = getTryItElements();
+  closeTryItMenu();
+  elements.button.focus();
+});
 
-      if (!elements || !elements.wrapper.classList.contains('open')) {
-        return;
-      }
-
-      if (
-        !elements.wrapper.contains(event.target) &&
-        !elements.menu.contains(event.target)
-      ) {
-        closeTryItMenu();
-      }
-    });
-
-    // Close with Escape
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-
-      const elements = getTryItElements();
-
-      if (!elements || !elements.wrapper.classList.contains('open')) {
-        return;
-      }
-
-      closeTryItMenu();
-      elements.button.focus();
-    });
-
-    // Close after selecting a menu option
-    document.addEventListener('click', (event) => {
-      if (event.target.closest('.try-it-option')) {
-        closeTryItMenu();
-      }
-    });
-
+// Close after selecting an option
+document.addEventListener('click', (event) => {
+  if (event.target.closest('.try-it-option')) {
+    closeTryItMenu();
+  }
+});
+    
   </script>
 
 </body>
