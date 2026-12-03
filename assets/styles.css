@@ -2874,7 +2874,7 @@
     transition:
         opacity 180ms ease,
         transform 180ms ease,
-        visibility 180ms ease;
+        visibility 0s linear 180ms;
 }
 
 /* Open menu */
@@ -2883,6 +2883,10 @@
     opacity: 1;
     transform: translateY(0) scale(1);
     visibility: visible;
+    transition:
+        opacity 180ms ease,
+        transform 180ms ease,
+        visibility 0s;
 }
 
 /* Accessibility: reduce motion */
