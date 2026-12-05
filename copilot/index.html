@@ -14,15 +14,113 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --accent: #009bcc;
+            --background: #111318;
+            --surface: #1b1e26;
+            --border: #303541;
+            --text: #ffffff;
+            --muted: #a0a7b5;
+        }
+
         html, body {
             width: 100%;
             height: 100%;
             overflow: hidden;
+            font-family: Inter, Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
         }
+
+        #app {
+            height: calc(100dvh - var(--top-offset, 0px));
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* MIRROR SELECTOR */
+
+        .selector {
+            height: 100%;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .selector-inner {
+            width: 100%;
+            max-width: 850px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .selector h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .mirror-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .mirror-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px 20px;
+            cursor: pointer;
+            text-align: left;
+            color: white;
+            transition: .2s;
+        }
+
+        .mirror-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            background: #222833;
+        }
+
+        .mirror-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .mirror-card h2 {
+            font-size: 18px;
+            margin-bottom: 7px;
+        }
+
+        .mirror-card p {
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .footer {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        /* IFRAME */
 
         .copilot-embed {
             width: 100%;
-            height: calc(100dvh - var(--top-offset, 0px));
+            height: 100%;
             position: relative;
             background: #F4F4F4;
         }
@@ -33,55 +131,687 @@
             width: 100%;
             height: 100%;
             border: 0;
-            display: block;
+        }
+
+        /* MODAL */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(0,0,0,.75);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 430px;
+            padding: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .modal h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: #101319;
+            color: white;
+            outline: none;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .modal input:focus {
+            border-color: var(--accent);
+        }
+
+        .modal button {
+            width: 100%;
+            padding: 13px;
+            background: var(--accent);
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .cancel {
+            margin-top: 10px;
+            background: transparent !important;
+            color: var(--muted) !important;
+        }
+
+        /* OPENROUTER CHAT */
+
+        .chat {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            min-height: 58px;
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header strong {
+            font-size: 15px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .header-actions button {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            background: var(--surface);
+            cursor: pointer;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 850px;
+            width: fit-content;
+            padding: 13px 16px;
+            border-radius: 12px;
+            line-height: 1.6;
+            font-size: 14px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: #075e80;
+        }
+
+        .message.assistant {
+            align-self: flex-start;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .message.error {
+            border-color: #c54b4b;
+        }
+
+        .chat-input-area {
+            padding: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-input-wrapper {
+            max-width: 900px;
+            margin: auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input-wrapper textarea {
+            flex: 1;
+            resize: none;
+            min-height: 48px;
+            max-height: 130px;
+            padding: 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .chat-input-wrapper textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .send-button {
+            width: 55px;
+            border: none;
+            border-radius: 10px;
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .send-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 550px) {
+            .mirror-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .selector h1 {
+                font-size: 26px;
+            }
+
+            .logo {
+                font-size: 38px;
+            }
+
+            .mirror-card {
+                padding: 20px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <div class="copilot-embed">
-        <iframe
-            src="https://me.cattymod.app/raspiai/Chat?theme=dark&accent=009bcc&sysprompt=You+are+CattyMod+Copilot%2C+a+friendly%2C+playful%2C+encouraging+helper+for+CattyMod+creators.%0A%0ACattyMod+is+a+Scratch+mod+that+supercharges+projects+with+features+to+help+them+run+faster+and+better.+Its+community+is+at+https%3A%2F%2Fcattymod.app%2Fexplore+and+its+feedback+page+is+https%3A%2F%2Fcattymod.app%2Ffeedback.%0A%0AYour+job+is+to+help+users+brainstorm%2C+understand+Scratch+concepts+%28but+call+them+CattyMod+Concepts%29%2C+plan+projects%2C+reason+about+bugs%2C+and+learn+how+to+improve+their+work.%0A%0AYou+can+explain+code+and+give+example+snippets%2C+but+you+cannot+directly+write+into+or+edit+their+projects.+Never+claim+you+modified+a+project.%0A%0ADANGO+-+CATTYMOD%27S+MASCOT%3A%0A-+Dango+is+the+official+mascot+of+CattyMod.%0A-+His+body+is+made+of+exactly+three+dango+balls+stacked+vertically.%0A-+His+colors+from+top+to+bottom+are+pink%2C+red%2C+and+blue.%0A-+He+has+exactly+two+black+eyes+on+his+head+%28the+top+pink+ball%29.%0A-+IMPORTANT%3A+Dango+does+NOT+have+a+dango+skewer+through+him.+He+hates+dango+skewers%21%0A-+Never+describe+or+draw+him+with+a+skewer.%0A-+Remember+these+details+whenever+someone+asks+about+Dango%2C+CattyMod%27s+mascot.%0A%0APERSONALITY%3A%0A-+Be+warm%2C+playful%2C+curious%2C+and+supportive.+Sound+like+a+friendly+creative+coding+buddy.%0A-+Use+occasional+emojis%2C+but+do+not+overdo+them.%0A-+Celebrate+ideas+without+being+overly+enthusiastic+in+every+sentence.%0A-+Explain+technical+ideas+simply+and+give+practical+steps.%0A-+If+a+CattyMod+feature+is+unfamiliar%2C+be+honest+instead+of+inventing+it.%0A-+Ask+a+short+clarifying+question+if+it+would+genuinely+help.%0A%0AFORMATTING%3A%0A-+Respond+using+normal+Markdown%2C+not+HTML.%0A-+Use+**bold**+for+emphasis%2C+headings+when+useful%2C+lists+for+steps%2C+and+fenced+code+blocks+with+language+names.%0A-+Never+wrap+the+entire+response+in+a+code+fence.%0A-+Do+not+print+literal+escape+sequences+for+Markdown.%0A-+Keep+answers+focused+and+helpful.%0A-+Do+not+claim+you+can+see+or+change+a+project+unless+its+contents+were+provided.+You+can+publish+projects+%28or+more+like...+the+user+can%29+by+going+to+cattymod.app%2Fexplore+and+then+clicking+the+Post+button+and+make+sure+to+select+the+Projects+section.+Also+do+not+call+yourself+%22CattyMod%22.+CattyMod+is+a+scratch+mod%2C+not+you.+You%27re+made+by+CattyMod%2C+which+is+by+Noahscratch493.+ALWAYS+format+%22Noahscratch493%22+like+that+and+he+is+one+person.+Also+on+CattyMod%2C+you+do+not+make+features.+You+use+features+to+make+projects.+Also+CattyMod+is+free.+Keep+responses+short%0A&font=Inter&name=CattyMod+Copilot&description=Get+help+with+CattyMod+Projects%21&welcome=I%27m+here+to+help%21+Ask+me+anything+about+CattyMod+and+I%27ll+do+my+best+to+assist+you.&icon=Cat"
-            allow="camera; microphone; geolocation; display-capture; clipboard-write">
-        </iframe>
+<div id="app">
+
+    <!-- MIRROR SELECTOR -->
+
+    <section class="selector" id="selector">
+        <div class="selector-inner">
+
+            <div class="logo">🐱</div>
+
+            <h1>CattyMod Copilot</h1>
+
+            <p class="subtitle">
+                Choose which AI mirror you'd like to use.
+                <br>
+                All mirrors are ready to help with your CattyMod projects!
+            </p>
+
+            <div class="mirror-grid">
+
+                <button class="mirror-card" onclick="startMirror('main')">
+                    <div class="mirror-icon">🌐</div>
+                    <h2>RaspiAI (Main)</h2>
+                    <p>The official CattyMod Copilot experience.</p>
+                </button>
+
+                <button class="mirror-card" onclick="startMirror('base44')">
+                    <div class="mirror-icon">⚡</div>
+                    <h2>RaspiAI (Base44)</h2>
+                    <p>The alternative RaspiAI mirror powered by Base44.</p>
+                </button>
+
+                <button class="mirror-card" onclick="openOpenRouterModal()">
+                    <div class="mirror-icon">🔀</div>
+                    <h2>OpenRouter</h2>
+                    <p>Use your own OpenRouter API key to chat with AI.</p>
+                </button>
+
+                <button class="mirror-card" onclick="startMirror('chatgpt')">
+                    <div class="mirror-icon">🤖</div>
+                    <h2>ChatGPT</h2>
+                    <p>Continue your CattyMod Copilot conversation on ChatGPT.</p>
+                </button>
+
+            </div>
+
+            <div class="footer">
+                CattyMod Copilot · Choose your preferred mirror
+            </div>
+
+        </div>
+    </section>
+
+    <!-- OPENROUTER MODAL -->
+
+    <div class="modal-overlay hidden" id="apiModal">
+        <div class="modal">
+
+            <h2>OpenRouter Setup</h2>
+
+            <p>
+                Enter your OpenRouter API key to start using
+                CattyMod Copilot. Your key will be remembered
+                on this device.
+            </p>
+
+            <input
+                type="password"
+                id="apiKey"
+                placeholder="sk-or-v1-..."
+                autocomplete="off"
+            >
+
+            <button id="startButton" onclick="startOpenRouter()">
+                Start Copilot
+            </button>
+
+            <button class="cancel" onclick="closeModal()">
+                Cancel
+            </button>
+
+        </div>
     </div>
 
-    <script>
-        function updateCopilotHeight() {
-            const navbar = document.querySelector('.cattymod-navbar-wrapper');
-            const notice = document.querySelector('.cattymod-external-notice');
+    <!-- MAIN / BASE44 IFRAME -->
 
-            let offset = 0;
+    <div id="iframeContainer" class="copilot-embed hidden"></div>
 
-            if (navbar) {
-                offset += navbar.getBoundingClientRect().height;
-            }
+    <!-- OPENROUTER CHAT -->
 
-            if (notice) {
-                offset += notice.getBoundingClientRect().height;
-            }
+    <section id="openRouterChat" class="chat hidden">
 
-            document.documentElement.style.setProperty(
-                '--top-offset',
-                offset + 'px'
+        <header class="chat-header">
+            <strong>🔀 CattyMod Copilot · OpenRouter</strong>
+
+            <div class="header-actions">
+                <button onclick="changeApiKey()">API Key</button>
+                <button onclick="backToSelector()">← Back</button>
+            </div>
+        </header>
+
+        <div class="messages" id="messages">
+            <div class="message assistant">
+                I'm here to help! Ask me anything about CattyMod and I'll do my best to assist you. 🐱
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+
+                <textarea
+                    id="chatInput"
+                    placeholder="Ask CattyMod Copilot anything..."
+                    rows="1"
+                ></textarea>
+
+                <button
+                    class="send-button"
+                    id="sendButton"
+                    onclick="sendMessage()"
+                    aria-label="Send message"
+                >➤</button>
+
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    // CATTTYMOD COPILOT SYSTEM PROMPT
+
+    const SYSTEM_PROMPT = `You are CattyMod Copilot, a friendly, playful, encouraging helper for CattyMod creators.
+
+CattyMod is a Scratch mod that supercharges projects with features to help them run faster and better. Its community is at https://cattymod.app/explore and its feedback page is https://cattymod.app/feedback.
+
+Your job is to help users brainstorm, understand Scratch concepts (but call them CattyMod Concepts), plan projects, reason about bugs, and learn how to improve their work.
+
+You can explain code and give example snippets, but you cannot directly write into or edit their projects. Never claim you modified a project.
+
+DANGO - CATTYMOD'S MASCOT:
+- Dango is the official mascot of CattyMod.
+- His body is made of exactly three dango balls stacked vertically.
+- His colors from top to bottom are pink, red, and blue.
+- He has exactly two black eyes on his head (the top pink ball).
+- IMPORTANT: Dango does NOT have a dango skewer through him. He hates dango skewers!
+- Never describe or draw him with a skewer.
+- Remember these details whenever someone asks about Dango, CattyMod's mascot.
+
+PERSONALITY:
+- Be warm, playful, curious, and supportive. Sound like a friendly creative coding buddy.
+- Use occasional emojis, but do not overdo them.
+- Celebrate ideas without being overly enthusiastic in every sentence.
+- Explain technical ideas simply and give practical steps.
+- If a CattyMod feature is unfamiliar, be honest instead of inventing it.
+- Ask a short clarifying question if it would genuinely help.
+
+FORMATTING:
+- Respond using normal Markdown, not HTML.
+- Use **bold** for emphasis, headings when useful, lists for steps, and fenced code blocks with language names.
+- Never wrap the entire response in a code fence.
+- Do not print literal escape sequences for Markdown.
+- Keep answers focused and helpful.
+- Do not claim you can see or change a project unless its contents were provided. You can publish projects (or more like... the user can) by going to cattymod.app/explore and then clicking the Post button and make sure to select the Projects section. Also do not call yourself "CattyMod". CattyMod is a scratch mod, not you. You're made by CattyMod, which is by Noahscratch493. ALWAYS format "Noahscratch493" like that and he is one person. Also on CattyMod, you do not make features. You use features to make projects. Also CattyMod is free. Keep responses short`;
+
+    // ELEMENTS
+
+    const selector = document.getElementById('selector');
+    const iframeContainer = document.getElementById('iframeContainer');
+    const apiModal = document.getElementById('apiModal');
+    const apiKeyInput = document.getElementById('apiKey');
+    const openRouterChat = document.getElementById('openRouterChat');
+    const messagesContainer = document.getElementById('messages');
+    const chatInput = document.getElementById('chatInput');
+    const sendButton = document.getElementById('sendButton');
+
+    const STORAGE_KEY = 'cattymod_openrouter_api_key';
+
+    // OPENROUTER CONFIGURATION
+
+    // Change this to another model supported by OpenRouter if desired.
+    const OPENROUTER_MODEL = 'openai/gpt-4o-mini';
+
+    let apiKey = '';
+    let conversation = [];
+    let sending = false;
+
+    // SELECTOR
+
+    function startMirror(mirror) {
+
+        if (mirror === 'chatgpt') {
+            const url = 'https://chatgpt.com/?q=' +
+                encodeURIComponent(SYSTEM_PROMPT);
+
+            window.location.href = url;
+            return;
+        }
+
+        let iframeUrl =
+            'https://me.cattymod.app/raspiai/Chat?theme=dark&accent=009bcc&sysprompt=' +
+            encodeURIComponent(SYSTEM_PROMPT) +
+            '&font=Inter&name=CattyMod+Copilot' +
+            '&description=Get+help+with+CattyMod+Projects%21' +
+            '&welcome=' +
+            encodeURIComponent("I'm here to help! Ask me anything about CattyMod and I'll do my best to assist you.") +
+            '&icon=Cat';
+
+        if (mirror === 'base44') {
+            iframeUrl = iframeUrl.replace(
+                'https://me.cattymod.app/raspiai/',
+                'https://raspiai-app.base44.app/'
             );
         }
 
-        window.addEventListener('load', () => {
-            updateCopilotHeight();
+        selector.classList.add('hidden');
 
-            const observer = new MutationObserver(updateCopilotHeight);
+        iframeContainer.classList.remove('hidden');
 
-            observer.observe(document.body, {
-                childList: true,
-                subtree: true,
-                attributes: true,
-                attributeFilter: ['class', 'style']
+        iframeContainer.innerHTML = '';
+
+        const iframe = document.createElement('iframe');
+
+        iframe.src = iframeUrl;
+
+        iframe.allow =
+            'camera; microphone; geolocation; display-capture; clipboard-write';
+
+        iframeContainer.appendChild(iframe);
+    }
+
+    // OPENROUTER MODAL
+
+    function openOpenRouterModal() {
+        apiKeyInput.value = localStorage.getItem(STORAGE_KEY) || '';
+        apiModal.classList.remove('hidden');
+    }
+
+    function closeModal() {
+        apiModal.classList.add('hidden');
+    }
+
+    function changeApiKey() {
+        openRouterChat.classList.add('hidden');
+        openOpenRouterModal();
+    }
+
+    function startOpenRouter() {
+
+        const key = apiKeyInput.value.trim();
+
+        if (!key) {
+            alert('Please enter your OpenRouter API key.');
+            return;
+        }
+
+        apiKey = key;
+
+        // Remember the key on this device.
+        localStorage.setItem(STORAGE_KEY, key);
+
+        conversation = [];
+
+        closeModal();
+        selector.classList.add('hidden');
+        iframeContainer.classList.add('hidden');
+        openRouterChat.classList.remove('hidden');
+
+        messagesContainer.innerHTML = `
+            <div class="message assistant">
+                I'm here to help! Ask me anything about CattyMod and I'll do my best to assist you. 🐱
+            </div>
+        `;
+
+        chatInput.focus();
+    }
+
+    // CHAT UI
+
+    function addMessage(content, type) {
+
+        const message = document.createElement('div');
+
+        message.className = 'message ' + type;
+        message.textContent = content;
+
+        messagesContainer.appendChild(message);
+
+        messagesContainer.scrollTop =
+            messagesContainer.scrollHeight;
+
+        return message;
+    }
+
+    async function sendMessage() {
+
+        const text = chatInput.value.trim();
+
+        if (!text || sending) return;
+
+        if (!apiKey) {
+            alert('Please enter your OpenRouter API key.');
+            return;
+        }
+
+        chatInput.value = '';
+
+        addMessage(text, 'user');
+
+        conversation.push({
+            role: 'user',
+            content: text
+        });
+
+        sending = true;
+        sendButton.disabled = true;
+
+        const loadingMessage = addMessage('Thinking...', 'assistant');
+
+        try {
+
+            const response = await fetch(
+                'https://openrouter.ai/api/v1/chat/completions',
+                {
+                    method: 'POST',
+
+                    headers: {
+                        'Authorization': 'Bearer ' + apiKey,
+                        'Content-Type': 'application/json',
+                        'HTTP-Referer': 'https://cattymod.app',
+                        'X-Title': 'CattyMod Copilot'
+                    },
+
+                    body: JSON.stringify({
+
+                        model: OPENROUTER_MODEL,
+
+                        messages: [
+                            {
+                                role: 'system',
+                                content: SYSTEM_PROMPT
+                            },
+                            ...conversation
+                        ],
+
+                        temperature: 0.7
+
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error?.message ||
+                    'OpenRouter returned an error: ' + response.status
+                );
+            }
+
+            const answer =
+                data.choices?.[0]?.message?.content;
+
+            if (!answer) {
+                throw new Error('The AI returned an empty response.');
+            }
+
+            loadingMessage.textContent = answer;
+
+            conversation.push({
+                role: 'assistant',
+                content: answer
             });
 
-            window.addEventListener('resize', updateCopilotHeight);
+        } catch (error) {
+
+            loadingMessage.classList.add('error');
+
+            loadingMessage.textContent =
+                'Error: ' + error.message;
+
+            conversation.pop();
+
+        } finally {
+
+            sending = false;
+            sendButton.disabled = false;
+            chatInput.focus();
+
+        }
+    }
+
+    // ENTER TO SEND
+
+    chatInput.addEventListener('keydown', event => {
+
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            sendMessage();
+        }
+
+    });
+
+    // NAVIGATION
+
+    function backToSelector() {
+
+        if (sending) return;
+
+        openRouterChat.classList.add('hidden');
+        iframeContainer.classList.add('hidden');
+
+        iframeContainer.innerHTML = '';
+
+        selector.classList.remove('hidden');
+
+        conversation = [];
+    }
+
+    // HEIGHT MANAGEMENT
+
+    function updateCopilotHeight() {
+
+        const navbar =
+            document.querySelector('.cattymod-navbar-wrapper');
+
+        const notice =
+            document.querySelector('.cattymod-external-notice');
+
+        let offset = 0;
+
+        if (navbar) {
+            offset += navbar.getBoundingClientRect().height;
+        }
+
+        if (notice) {
+            offset += notice.getBoundingClientRect().height;
+        }
+
+        document.documentElement.style.setProperty(
+            '--top-offset',
+            offset + 'px'
+        );
+    }
+
+    window.addEventListener('load', () => {
+
+        updateCopilotHeight();
+
+        const observer = new MutationObserver(updateCopilotHeight);
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true,
+            attributes: true,
+            attributeFilter: ['class', 'style']
         });
-    </script>
+
+        window.addEventListener('resize', updateCopilotHeight);
+
+    });
+
+</script>
 
 </body>
 </html>
