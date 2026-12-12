@@ -1,7 +1,7 @@
 (() => {
   const ID = "block-mode-switcher";
   const STYLE_ID = `${ID}-style`;
-  const NAVBAR_SRC = "https://cattymod.app/assets/navbar.js";
+  const NAVBAR_SRC = "https://cattymod.app/assets/classic-nav.js";
 
   const MODES = {
     stacked: {
