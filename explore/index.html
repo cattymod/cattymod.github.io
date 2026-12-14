@@ -1,18 +1,88 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Redirecting...</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CattyMod - </title>
 
-  <meta http-equiv="refresh" content="0; url=https://padlet.com/noahscratch493/cattymod" />
+    <script src="https://cattymod.app/assets/navbar.js" defer></script>
 
-  <script>
-    window.location.replace("https://padlet.com/noahscratch493/cattymod");
-  </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .explore-embed {
+            width: 100%;
+            height: calc(100dvh - var(--top-offset, 0px));
+            position: relative;
+            background: #F4F4F4;
+        }
+
+        .explore-embed iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+    </style>
 </head>
-
 <body>
-  <p>Redirecting to CattyMod Community...</p>
+
+    <div class="explore-embed">
+        <iframe
+            src="https://cattymod-explore.lovable.app"
+            allow="camera; microphone; geolocation; display-capture; clipboard-write">
+        </iframe>
+    </div>
+
+    <script>
+        function updateExploreHeight() {
+            const navbar = document.querySelector('.cattymod-navbar-wrapper');
+            const notice = document.querySelector('.cattymod-external-notice');
+
+            let offset = 0;
+
+            if (navbar) {
+                offset += navbar.getBoundingClientRect().height;
+            }
+
+            if (notice) {
+                offset += notice.getBoundingClientRect().height;
+            }
+
+            document.documentElement.style.setProperty(
+                '--top-offset',
+                offset + 'px'
+            );
+        }
+
+        // Wait for navbar.js to insert its elements
+        window.addEventListener('load', () => {
+            updateExploreHeight();
+
+            const observer = new MutationObserver(updateExploreHeight);
+
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ['class', 'style']
+            });
+
+            window.addEventListener('resize', updateExploreHeight);
+        });
+    </script>
+
 </body>
 </html>
