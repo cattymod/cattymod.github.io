@@ -2895,3 +2895,30 @@
         transition: none;
     }
 }
+
+.cm-explore-section {
+    width: 100%;
+    padding: 40px 24px;
+    background: hsl(var(--background));
+}
+
+.cm-explore-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.cm-explore-frame {s
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 640px) {
+    .cm-explore-frame {
+        aspect-ratio: 4 / 3;
+    }
+}
