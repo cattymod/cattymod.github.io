@@ -1,879 +1,579 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>CattyMod - Home</title>
-
-  <meta name="description" content="CattyMod is a Scratch mod for block-based coding that works. Based on Scratch and TurboWarp.">
-  <meta name="author" content="CattyMod">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="CattyMod - Block-based coding that works">
-  <meta name="twitter:title" content="CattyMod - Block-based coding that works">
-  <meta property="og:description" content="CattyMod is a Scratch mod for block-based coding that works. Based on Scratch and TurboWarp.">
-  <meta name="twitter:description" content="CattyMod is a Scratch mod for block-based coding that works. Based on Scratch and TurboWarp.">
-
-  <link rel="stylesheet" href="https://cattymod.app/assets/styles.css">
-</head>
-
-<body>
-  <div id="root">
-
-    <!-- Toast Notification Container -->
-    <div role="region" aria-label="Notifications (F8)" tabindex="-1" style="pointer-events: none;">
-      <ol tabindex="-1" class="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]"></ol>
-    </div>
-
-    <section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section>
-
-    <!-- Main Container -->
-    <div class="min-h-screen bg-background">
-
-      <!-- Navbar -->
-      <script src="https://cattymod.app/assets/navbar.js"></script>
-
-      <!-- Top Banner -->
-      <div id="banner" class="flex items-center justify-center gap-4 bg-banner px-6 py-3">
-
-        <img src="https://cattymod.app/assets/happy.svg" alt="Happy Face" class="h-10 w-10 rounded">
-
-        <p class="text-sm text-banner-foreground">
-          Try other apps created by the same developer who made CattyMod!
-        </p>
-
-        <a href="https://me.cattymod.app" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg border-2 border-banner-foreground/60 px-5 py-1.5 text-sm font-semibold text-banner-foreground transition-colors hover:bg-banner-foreground/10">
-          Open Bio
-        </a>
-
-        <button onclick="dismissBanner()" class="ml-2 shrink-0 rounded-full p-1 text-banner-foreground/70 transition-colors hover:bg-banner-foreground/10 hover:text-banner-foreground" aria-label="Dismiss banner">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-5 w-5">
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </button>
-
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CattyMod - Home</title>
+    <meta name="description" content="CattyMod is a Scratch mod for block-based coding that works. Based on Scratch and TurboWarp.">
+    <meta name="author" content="CattyMod">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CattyMod - Block-based coding that works">
+    <meta name="twitter:title" content="CattyMod - Block-based coding that works">
+    <meta property="og:description" content="CattyMod is a Scratch mod for block-based coding that works. Based on Scratch and TurboWarp.">
+    <meta name="twitter:description" content="CattyMod is a Scratch mod for block-based coding that works. Based on Scratch and TurboWarp.">
+    <link rel="stylesheet" href="https://cattymod.app/assets/styles.css">
+  </head>
+  <body>
+    <div id="root">
+      <!-- Toast Notification Container -->
+      <div role="region" aria-label="Notifications (F8)" tabindex="-1" style="pointer-events: none;">
+        <ol tabindex="-1" class="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]"></ol>
       </div>
-
-      <!-- Hero Section -->
-      <section class="relative flex items-center justify-center min-h-screen overflow-hidden bg-gradient-to-br from-primary via-hero to-accent px-6 md:px-16">
-
-        <div class="relative z-10 flex w-full max-w-7xl flex-col md:flex-row items-center justify-between gap-12">
-
-          <!-- Hero Text -->
-          <div class="max-w-xl text-center md:text-left">
-
-            <h1 class="text-4xl font-bold leading-tight text-hero-foreground md:text-6xl">
-              Block-based coding with tons of capabilities
-            </h1>
-
-            <p class="mt-4 text-xl font-bold text-hero-foreground md:text-2xl">
-              Built on top of
-              <a href="https://scratch.mit.edu" target="_blank" rel="noopener noreferrer" class="underline decoration-2 underline-offset-4 hover:opacity-80">
-                Scratch</a>.
-            </p>
-
-            <!-- Try it out -->
-            <div class="try-it-wrapper">
-
-              <a href="https://studio.cattymod.app" class="try-it-main">
-                <img src="https://cattymod.app/assets/tryit-DIDgsSnQ.png" alt="" class="h-7 w-7 rounded">
-                <span>Try it out</span>
-              </a>
-
-              <button
-                type="button"
-                class="try-it-dropdown-button"
-                aria-label="Choose CattyMod version"
-                aria-expanded="false"
-                aria-controls="tryItMenu"
-                onclick="toggleTryItDropdown(event)"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg"
-                  width="18" height="18" viewBox="0 0 24 24"
-                  fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round"
-                  stroke-linejoin="round">
-                  <path d="m6 9 6 6 6-6"></path>
-                </svg>
-              </button>
-
-              <div class="try-it-menu" id="tryItMenu">
-
-                <div class="try-it-section">
-                  <div class="try-it-section-title">Studio</div>
-
-                  <a href="https://beta.cattymod.app" class="try-it-option">
-                    <span>
-                      <strong>🧪 CattyMod Beta</strong>
-                      <small>Experimental editor</small>
-                    </span>
-                  </a>
-
-                  <a href="https://mirror.cattymod.app" class="try-it-option">
-                    <span>
-                      <strong>🪞 CattyMod Mirror</strong>
-                      <small>A rehost of Studio</small>
-                    </span>
-                  </a>
-
-                  <a href="https://code.cattymod.app" class="try-it-option">
-                    <span>
-                      <strong>⌨️ CattyMod Code</strong>
-                      <small>Type instead of using Blocks!</small>
-                    </span>
-                  </a>
-
-                  <a href="https://lite.cattymod.app" class="try-it-option">
-                    <span>
-                      <strong>🎓 CattyMod Learn</strong>
-                      <small>Learn on CattyMod</small>
-                    </span>
-                  </a>
+      <section aria-label="Notifications alt+T" tabindex="-1" aria-live="polite" aria-relevant="additions text" aria-atomic="false"></section>
+      <!-- Main Container -->
+      <div class="min-h-screen bg-background">
+        <!-- Navbar -->
+        <script src="https://cattymod.app/assets/navbar.js"></script>
+        <!-- Top Banner -->
+        <div id="banner" class="flex items-center justify-center gap-4 bg-banner px-6 py-3">
+          <img src="https://avatars.githubusercontent.com/u/161503774?v=4" alt="GitHub Avatar" width="50" style="border-radius: 50%; object-fit: cover;" />
+          <p class="text-sm text-banner-foreground"> Try other apps created by the same developer who made CattyMod! </p>
+          <a href="https://me.cattymod.app" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg border-2 border-banner-foreground/60 px-5 py-1.5 text-sm font-semibold text-banner-foreground transition-colors hover:bg-banner-foreground/10"> Open Bio </a>
+          <button onclick="dismissBanner()" class="ml-2 shrink-0 rounded-full p-1 text-banner-foreground/70 transition-colors hover:bg-banner-foreground/10 hover:text-banner-foreground" aria-label="Dismiss banner">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-5 w-5">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <!-- Hero Section -->
+        <section class="relative flex items-center justify-center min-h-screen overflow-hidden bg-gradient-to-br from-primary via-hero to-accent px-6 md:px-16">
+          <div class="relative z-10 flex w-full max-w-7xl flex-col md:flex-row items-center justify-between gap-12">
+            <!-- Hero Text -->
+            <div class="max-w-xl text-center md:text-left">
+              <h1 class="text-4xl font-bold leading-tight text-hero-foreground md:text-6xl"> Block-based coding with tons of capabilities </h1>
+              <p class="mt-4 text-xl font-bold text-hero-foreground md:text-2xl"> Built on top of <a href="https://scratch.mit.edu" target="_blank" rel="noopener noreferrer" class="underline decoration-2 underline-offset-4 hover:opacity-80"> Scratch</a>. </p>
+              <!-- Try it out -->
+              <div class="try-it-wrapper">
+                <a href="https://studio.cattymod.app" class="try-it-main">
+                  <img src="https://cattymod.app/assets/tryit-DIDgsSnQ.png" alt="" class="h-7 w-7 rounded">
+                  <span>Try it out</span>
+                </a>
+                <button type="button" class="try-it-dropdown-button" aria-label="Choose CattyMod version" aria-expanded="false" aria-controls="tryItMenu" onclick="toggleTryItDropdown(event)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </button>
+                <div class="try-it-menu" id="tryItMenu">
+                  <div class="try-it-section">
+                    <div class="try-it-section-title">Studio</div>
+                    <a href="https://beta.cattymod.app" class="try-it-option">
+                      <span>
+                        <strong>🧪 CattyMod Beta</strong>
+                        <small>Experimental editor</small>
+                      </span>
+                    </a>
+                    <a href="https://mirror.cattymod.app" class="try-it-option">
+                      <span>
+                        <strong>🪞 CattyMod Mirror</strong>
+                        <small>A rehost of Studio</small>
+                      </span>
+                    </a>
+                    <a href="https://code.cattymod.app" class="try-it-option">
+                      <span>
+                        <strong>⌨️ CattyMod Code</strong>
+                        <small>Type instead of using Blocks!</small>
+                      </span>
+                    </a>
+                    <a href="https://lite.cattymod.app" class="try-it-option">
+                      <span>
+                        <strong>🎓 CattyMod Learn</strong>
+                        <small>Learn on CattyMod</small>
+                      </span>
+                    </a>
+                  </div>
+                  <div class="try-it-divider"></div>
+                  <div class="try-it-section">
+                    <div class="try-it-section-title">Kids</div>
+                    <a href="https://jr.cattymod.app" class="try-it-option">
+                      <span>
+                        <strong>😜 CattyMod Jr</strong>
+                        <small>CattyMod for Young Kids!</small>
+                      </span>
+                    </a>
+                  </div>
+                  <div class="try-it-divider"></div>
+                  <div class="try-it-section">
+                    <div class="try-it-section-title">Legacy</div>
+                    <a href="https://lite.cattymod.app" class="try-it-option">
+                      <span>
+                        <strong>🪶 CattyMod Lite</strong>
+                        <small>Lightweight editor</small>
+                      </span>
+                    </a>
+                    <a href="https://cattymod.app/previous" class="try-it-option">
+                      <span>
+                        <strong>⏪ CattyMod Previous</strong>
+                        <small>CattyMod built on Scrooch 3</small>
+                      </span>
+                    </a>
+                  </div>
                 </div>
-
-                <div class="try-it-divider"></div>
-                <div class="try-it-section">
-                  <div class="try-it-section-title">Kids</div>
-
-                  <a href="https://jr.cattymod.app" class="try-it-option">
-                    <span>
-                      <strong>😜 CattyMod Jr</strong>
-                      <small>CattyMod for Young Kids!</small>
-                    </span>
-                  </a>
+              </div>
+            </div>
+            <!-- End Hero Text -->
+            <!-- Video Tabs -->
+            <div class="w-full max-w-xl">
+              <div class="flex gap-2 mb-3" role="tablist" aria-label="CattyMod videos">
+                <button type="button" id="introTab" class="catty-video-tab" role="tab" aria-selected="false" aria-controls="introPanel" onclick="switchCattyTab('intro')"> Intro </button>
+                <button type="button" id="whatTab" class="catty-video-tab active" role="tab" aria-selected="true" aria-controls="whatPanel" onclick="switchCattyTab('what')"> What is CattyMod? </button>
+              </div>
+              <!-- Video Container -->
+              <div class="rounded-xl overflow-hidden shadow-2xl">
+                <!-- Intro Video -->
+                <div id="introPanel" class="catty-video-panel" role="tabpanel" aria-labelledby="introTab" hidden>
+                  <video id="introVideo" src="https://cattymod.app/assets/intro.mp4" autoplay loop playsinline muted style="object-fit: cover;"></video>
                 </div>
-
-                <div class="try-it-divider"></div>
-
-                <div class="try-it-section">
-                  <div class="try-it-section-title">Legacy</div>
-
-                  <a href="https://lite.cattymod.app" class="try-it-option">
-                    <span>
-                      <strong>🪶 CattyMod Lite</strong>
-                      <small>Lightweight editor</small>
-                    </span>
-                  </a>
-
-                  <a href="https://cattymod.app/previous" class="try-it-option">
-                    <span>
-                      <strong>⏪ CattyMod Previous</strong>
-                      <small>CattyMod built on Scrooch 3</small>
-                    </span>
-                  </a>
-                </div>
-
+                <!-- What is CattyMod? -->
+                <!-- The iframe is created dynamically by JavaScript -->
+                <div id="whatPanel" class="catty-video-panel" role="tabpanel" aria-labelledby="whatTab"></div>
               </div>
             </div>
           </div>
-          <!-- End Hero Text -->
-
-          <!-- Video Tabs -->
-          <div class="w-full max-w-xl">
-
-            <div class="flex gap-2 mb-3" role="tablist" aria-label="CattyMod videos">
-
-              <button
-                type="button"
-                id="introTab"
-                class="catty-video-tab"
-                role="tab"
-                aria-selected="false"
-                aria-controls="introPanel"
-                onclick="switchCattyTab('intro')"
-              >
-                Intro
-              </button>
-
-              <button
-                type="button"
-                id="whatTab"
-                class="catty-video-tab active"
-                role="tab"
-                aria-selected="true"
-                aria-controls="whatPanel"
-                onclick="switchCattyTab('what')"
-              >
-                What is CattyMod?
-              </button>
-
-            </div>
-
-            <!-- Video Container -->
-            <div class="rounded-xl overflow-hidden shadow-2xl">
-
-              <!-- Intro Video -->
-              <div
-                id="introPanel"
-                class="catty-video-panel"
-                role="tabpanel"
-                aria-labelledby="introTab"
-                hidden
-              >
-                <video
-                  id="introVideo"
-                  src="https://cattymod.app/assets/intro.mp4"
-                  autoplay
-                  loop
-                  playsinline
-                  muted
-                  style="object-fit: cover;"
-                ></video>
+          <!-- Ambient Glow Orbs -->
+          <div class="pointer-events-none absolute -right-20 -top-20 h-[500px] w-[500px] rounded-full bg-accent/20"></div>
+          <div class="pointer-events-none absolute -bottom-32 right-40 h-[300px] w-[300px] rounded-full bg-primary/20"></div>
+          <div class="pointer-events-none absolute -right-32 -top-32 h-[600px] w-[600px] rounded-full bg-accent/20 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-40 right-32 h-[400px] w-[400px] rounded-full bg-primary/20 blur-2xl"></div>
+        </section>
+        <!-- Links Bar -->
+        <section class="flex flex-wrap items-center justify-center gap-4 bg-muted px-6 py-6">
+          <a href="https://github.com/cattymod/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m18 16 4-4-4-4"></path>
+              <path d="m6 8-4 4 4 4"></path>
+              <path d="m14.5 4-5 16"></path>
+            </svg> GitHub </a>
+          <a href="https://studio.cattymod.app/credits.html" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+            </svg> Credits </a>
+          <a href="https://cattymod.app/extensions/" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22V12"></path>
+              <path d="M16 17h6"></path>
+              <path d="M19 14v6"></path>
+              <path d="M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955"></path>
+              <path d="M3.29 7 12 12l8.71-5"></path>
+              <path d="m7.5 4.27 8.997 5.148"></path>
+            </svg> Extensions </a>
+          <a href="https://cattymod.app/desktop" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+              <line x1="8" x2="16" y1="21" y2="21"></line>
+              <line x1="12" x2="12" y1="17" y2="21"></line>
+            </svg> Desktop </a>
+          <a href="https://cattymod.app/docs" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v16"></path>
+              <path d="M16 13h2"></path>
+              <path d="M16 9h2"></path>
+              <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path>
+              <path d="M6 13h2"></path>
+              <path d="M6 9h2"></path>
+            </svg> Docs </a>
+          <a href="https://scratch2.cattymod.app" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 21h10"></path>
+              <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+              <path d="M12 17v4"></path>
+            </svg> Scratch 2 </a>
+          <a href="https://cattymod.app/packager" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"></path>
+              <rect x="14" y="2" width="8" height="8" rx="1"></rect>
+            </svg> Packager </a>
+          <a href="https://cattymod.app/copilot/" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 8V4H8"></path>
+              <rect width="16" height="12" x="4" y="8" rx="2"></rect>
+              <path d="M2 14h2"></path>
+              <path d="M20 14h2"></path>
+              <path d="M15 13v2"></path>
+              <path d="M9 13v2"></path>
+            </svg> Copilot </a>
+          <a href="https://status.cattymod.app/" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+              <path d="M11.68 2.009A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673c-.824-.85-1.678-1.731-2.21-3.348"></path>
+              <circle cx="18" cy="5" r="3"></circle>
+            </svg> Status </a>
+        </section>
+        <!-- News Grid -->
+        <section class="bg-background px-6 py-10">
+          <div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+            <div class="rounded-lg bg-card p-5 border border-border">
+              <div class="flex items-center justify-between">
+                <h2 class="text-base font-bold text-foreground">What's new?</h2>
               </div>
-
-              <!-- What is CattyMod? -->
-              <!-- The iframe is created dynamically by JavaScript -->
-              <div
-                id="whatPanel"
-                class="catty-video-panel"
-                role="tabpanel"
-                aria-labelledby="whatTab"
-              ></div>
-
+              <div class="mt-4">
+                <p class="text-sm text-muted-foreground"> CattyMod Copilot is now powered by CattyMod AI, instead of ChatGPT. </p>
+              </div>
+            </div>
+            <div class="rounded-lg bg-card p-5 border border-border">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-muted-foreground"> CattyNews </h2>
+              <p class="mt-3 text-lg font-bold text-foreground"> Explore has new updates! </p>
+              <p class="mt-1 text-sm text-muted-foreground"> Upload Projects, use markdown, chat and more, all on Explore! </p>
             </div>
           </div>
-
-        </div>
-
-        <!-- Ambient Glow Orbs -->
-        <div class="pointer-events-none absolute -right-20 -top-20 h-[500px] w-[500px] rounded-full bg-accent/20"></div>
-        <div class="pointer-events-none absolute -bottom-32 right-40 h-[300px] w-[300px] rounded-full bg-primary/20"></div>
-        <div class="pointer-events-none absolute -right-32 -top-32 h-[600px] w-[600px] rounded-full bg-accent/20 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-40 right-32 h-[400px] w-[400px] rounded-full bg-primary/20 blur-2xl"></div>
-
-      </section>
-
-      <!-- Links Bar -->
-      <section class="flex flex-wrap items-center justify-center gap-4 bg-muted px-6 py-6">
-
-        <a href="https://github.com/cattymod/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m18 16 4-4-4-4"></path>
-            <path d="m6 8-4 4 4 4"></path>
-            <path d="m14.5 4-5 16"></path>
-          </svg>
-          GitHub
-        </a>
-
-        <a href="https://studio.cattymod.app/credits.html" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-            <path d="M16 3.128a4 4 0 0 1 0 7.744"></path>
-            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-            <circle cx="9" cy="7" r="4"></circle>
-          </svg>
-          Credits
-        </a>
-
-        <a href="https://cattymod.app/extensions/" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22V12"></path>
-            <path d="M16 17h6"></path>
-            <path d="M19 14v6"></path>
-            <path d="M21 10.535V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.675-.955"></path>
-            <path d="M3.29 7 12 12l8.71-5"></path>
-            <path d="m7.5 4.27 8.997 5.148"></path>
-          </svg>
-          Extensions
-        </a>
-
-        <a href="https://cattymod.app/desktop" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
-            <line x1="8" x2="16" y1="21" y2="21"></line>
-            <line x1="12" x2="12" y1="17" y2="21"></line>
-          </svg>
-          Desktop
-        </a>
-
-        <a href="https://cattymod.app/docs" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v16"></path>
-            <path d="M16 13h2"></path>
-            <path d="M16 9h2"></path>
-            <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path>
-            <path d="M6 13h2"></path>
-            <path d="M6 9h2"></path>
-          </svg>
-          Docs
-        </a>
-
-        <a href="https://scratch2.cattymod.app" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 21h10"></path>
-            <rect width="20" height="14" x="2" y="3" rx="2"></rect>
-            <path d="M12 17v4"></path>
-          </svg>
-          Scratch 2
-        </a>
-
-        <a href="https://cattymod.app/packager" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"></path>
-            <rect x="14" y="2" width="8" height="8" rx="1"></rect>
-          </svg>
-          Packager
-        </a>
-
-        <a href="https://cattymod.app/copilot/" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 8V4H8"></path>
-            <rect width="16" height="12" x="4" y="8" rx="2"></rect>
-            <path d="M2 14h2"></path>
-            <path d="M20 14h2"></path>
-            <path d="M15 13v2"></path>
-            <path d="M9 13v2"></path>
-          </svg>
-          Copilot
-        </a>
-        
-        <a href="https://status.cattymod.app/" rel="noopener noreferrer" class="flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
-            <path d="M11.68 2.009A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673c-.824-.85-1.678-1.731-2.21-3.348"></path>
-            <circle cx="18" cy="5" r="3"></circle>
-          </svg>
-          Status
-        </a>
-
-      </section>
-
-      <!-- News Grid -->
-      <section class="bg-background px-6 py-10">
-
-        <div class="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-
-          <div class="rounded-lg bg-card p-5 border border-border">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold text-foreground">What's new?</h2>
-            </div>
-
-            <div class="mt-4">
-              <p class="text-sm text-muted-foreground">
-                CattyMod Copilot is now powered by CattyMod AI, instead of ChatGPT.
-              </p>
+        </section>
+        <!-- CattyMod Explore Embed -->
+        <section class="cm-explore-section">
+          <div class="cm-explore-container">
+            <div class="cm-explore-frame">
+              <iframe src="https://cattymod.app/explore/embed" title="CattyMod Explore" loading="lazy" allowfullscreen></iframe>
             </div>
           </div>
-
-          <div class="rounded-lg bg-card p-5 border border-border">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              CattyNews
-            </h2>
-            <p class="mt-3 text-lg font-bold text-foreground">
-              Explore has new updates!
-            </p>
-
-            <p class="mt-1 text-sm text-muted-foreground">
-              Upload Projects, use markdown, chat and more, all on Explore!
-            </p>
+        </section>
+        <!-- Feature Cards Section -->
+        <section class="cm-features-section">
+          <div class="cm-container">
+            <h2 class="cm-section-title">Discover CattyMod</h2>
+            <div class="cm-cards-grid">
+              <div class="cm-card cm-slide-fade">
+                <div class="cm-card-icon">🚀</div>
+                <h3>Hiya, Scratch!</h3>
+                <p> Easily load your projects in seconds. Just paste any Scratch link directly into the editor homepage, or swap <code>scratch.mit.edu</code> in your project link with <code>cattymod.app</code>! </p>
+              </div>
+              <div class="cm-card cm-slide-fade">
+                <div class="cm-card-icon">🧩</div>
+                <h3>More Extensions!</h3>
+                <p> Access an expanded library of capabilities. Enjoy seamless support for standard Scratch extensions, TurboWarp extensions, and new CattyMod ones. </p>
+              </div>
+              <div class="cm-card cm-slide-fade">
+                <div class="cm-card-icon">🎨</div>
+                <h3>Customize it!</h3>
+                <p> Make the workspace truly yours. Pick between accent colors, toggle dark mode, and activate built-in Addons to make it your own. </p>
+              </div>
+              <div class="cm-card cm-slide-fade">
+                <div class="cm-card-icon">📱</div>
+                <h3>Mobiles Welcome!</h3>
+                <p> Play Scratch Projects that require a Keyboard via CattyMod's Mobile Controls! </p>
+              </div>
+              <div class="cm-card cm-slide-fade">
+                <div class="cm-card-icon">⚡</div>
+                <h3>Run Projects Faster!</h3>
+                <p> CattyMod is based off TurboWarp, a Scratch Mod known for its compiler, so all projects will run just as fast! </p>
+              </div>
+              <div class="cm-card cm-slide-fade">
+                <div class="cm-card-icon">🔍</div>
+                <h3>Share your creations!</h3>
+                <p> Let the world see your brilliant creations, and see what others have made too! </p>
+              </div>
+              <div class="cm-card cm-slide-fade">
+                <div class="cm-card-icon">🍡</div>
+                <h3>CattyMod Copilot</h3>
+                <p> Copilot can assist you with nearly anything, from brainstorming project ideas to coding! </p>
+              </div>
+              <div class="cm-card cm-slide-fade">
+                <div class="cm-card-icon">▶️</div>
+                <h3>There's even more!</h3>
+                <p> These cards are just the tip of the Iceberg. Click "Try it out" and see the others! </p>
+              </div>
+            </div>
           </div>
-
-        </div>
-      </section>
-<!-- CattyMod Explore Embed -->
-<section class="cm-explore-section">
-  <div class="cm-explore-container">
-    <div class="cm-explore-frame">
-      <iframe
-        src="https://cattymod.app/explore/embed"
-        title="CattyMod Explore"
-        loading="lazy"
-        allowfullscreen
-      ></iframe>
-    </div>
-  </div>
-</section>      <!-- Feature Cards Section -->
-      <section class="cm-features-section">
-
-        <div class="cm-container">
-
-          <h2 class="cm-section-title">Discover CattyMod</h2>
-
-          <div class="cm-cards-grid">
-
-            <div class="cm-card cm-slide-fade">
-              <div class="cm-card-icon">🚀</div>
-              <h3>Hiya, Scratch!</h3>
-              <p>
-                Easily load your projects in seconds. Just paste any Scratch link directly into the editor homepage, or swap <code>scratch.mit.edu</code> in your project link with <code>cattymod.app</code>!
-              </p>
-            </div>
-
-            <div class="cm-card cm-slide-fade">
-              <div class="cm-card-icon">🧩</div>
-              <h3>More Extensions!</h3>
-              <p>
-                Access an expanded library of capabilities. Enjoy seamless support for standard Scratch extensions, TurboWarp extensions, and new CattyMod ones.
-              </p>
-            </div>
-
-            <div class="cm-card cm-slide-fade">
-              <div class="cm-card-icon">🎨</div>
-              <h3>Customize it!</h3>
-              <p>
-                Make the workspace truly yours. Pick between accent colors, toggle dark mode, and activate built-in Addons to make it your own.
-              </p>
-            </div>
-
-            <div class="cm-card cm-slide-fade">
-              <div class="cm-card-icon">📱</div>
-              <h3>Mobiles Welcome!</h3>
-              <p>
-                Play Scratch Projects that require a Keyboard via CattyMod's Mobile Controls!
-              </p>
-            </div>
-
-            <div class="cm-card cm-slide-fade">
-              <div class="cm-card-icon">⚡</div>
-              <h3>Run Projects Faster!</h3>
-              <p>
-                CattyMod is based off TurboWarp, a Scratch Mod known for its compiler, so all projects will run just as fast!
-              </p>
-            </div>
-
-            <div class="cm-card cm-slide-fade">
-              <div class="cm-card-icon">🔍</div>
-              <h3>Share your creations!</h3>
-              <p>
-                Let the world see your brilliant creations, and see what others have made too!
-              </p>
-            </div>
-
-            <div class="cm-card cm-slide-fade">
-              <div class="cm-card-icon">🍡</div>
-              <h3>CattyMod Copilot</h3>
-              <p>
-                Copilot can assist you with nearly anything, from brainstorming project ideas to coding!
-              </p>
-            </div>
-
-            <div class="cm-card cm-slide-fade">
-              <div class="cm-card-icon">▶️</div>
-              <h3>There's even more!</h3>
-              <p>
-                These cards are just the tip of the Iceberg. Click "Try it out" and see the others!
-              </p>
-            </div>
-
+        </section>
+        <!-- Footer Section -->
+        <div class="flex flex-col items-center py-8">
+          <img src="https://cattymod.app/assets/dango/blocks.svg" alt="Dango with blocks around him" class="max-w-full">
+          <p class="mt-4 text-2xl font-bold text-[#7ab2ff]"> CattyMod </p>
+          <div class="w-full max-w-2xl mt-4">
+            <hr class="border-border">
+            <p class="mt-4 text-center text-sm text-muted-foreground"> CattyMod is not affiliated with Scratch, the Scratch Team, the Scratch Foundation, or any Scratch mods. <br> Scratch is a project of the Scratch Foundation. It is available for free at <a href="https://scratch.org/" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:opacity-80"> https://scratch.org/ </a>. </p>
           </div>
         </div>
-      </section>
-
-      <!-- Footer Section -->
-      <div class="flex flex-col items-center py-8">
-
-        <img src="https://cattymod.app/assets/dango/blocks.svg" alt="Dango with blocks around him" class="max-w-full">
-
-        <p class="mt-4 text-2xl font-bold text-[#7ab2ff]">
-          CattyMod
-        </p>
-
-        <div class="w-full max-w-2xl mt-4">
-          <hr class="border-border">
-
-          <p class="mt-4 text-center text-sm text-muted-foreground">
-            CattyMod is not affiliated with Scratch, the Scratch Team, the Scratch Foundation, or any Scratch mods.
-            <br>
-            Scratch is a project of the Scratch Foundation. It is available for free at
-            <a href="https://scratch.org/" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:opacity-80">
-              https://scratch.org/
-            </a>.
-          </p>
-        </div>
-
       </div>
     </div>
-  </div>
-
-  <script>
-    // ==========================================
-    // Banner dismissal
-    // ==========================================
-
-    const banner = document.getElementById('banner');
-
-    if (localStorage.getItem('cattymod-banner-dismissed2') === 'true') {
-      banner.style.display = 'none';
-    }
-
-    function dismissBanner() {
-      banner.style.display = 'none';
-      localStorage.setItem('cattymod-banner-dismissed2', 'true');
-    }
-
-
-    // ==========================================
-    // Video tabs
-    // ==========================================
-
-    const XDTUBE_VIDEO_URL =
-      'https://fast.wistia.net/embed/iframe/a241fa2j3l?web_component=true&seo=true';
-
-    function switchCattyTab(tab) {
-      const introPanel = document.getElementById('introPanel');
-      const whatPanel = document.getElementById('whatPanel');
-
-      const introTab = document.getElementById('introTab');
-      const whatTab = document.getElementById('whatTab');
-
-      const introVideo = document.getElementById('introVideo');
-
-      const isIntro = tab === 'intro';
-
-      introPanel.hidden = !isIntro;
-      whatPanel.hidden = isIntro;
-
-      introTab.classList.toggle('active', isIntro);
-      whatTab.classList.toggle('active', !isIntro);
-
-      introTab.setAttribute('aria-selected', String(isIntro));
-      whatTab.setAttribute('aria-selected', String(!isIntro));
-
-      if (isIntro) {
-        whatPanel.replaceChildren();
-        introVideo.play().catch(() => {});
-      } else {
-        introVideo.pause();
-
-        if (!whatPanel.querySelector('iframe')) {
-          const iframe = document.createElement('iframe');
-
-          iframe.width = '560';
-          iframe.height = '315';
-          iframe.src = XDTUBE_VIDEO_URL;
-          iframe.title = 'What is CattyMod?';
-
-          iframe.setAttribute('frameborder', '0');
-          iframe.setAttribute(
-            'allow',
-            'autoplay; fullscreen; picture-in-picture'
-          );
-          iframe.setAttribute('allowfullscreen', '');
-
-          iframe.style.width = '100%';
-          iframe.style.height = '100%';
-          iframe.style.display = 'block';
-          iframe.style.border = '0';
-
-          whatPanel.appendChild(iframe);
-        }
+    <script>
+      // ==========================================
+      // Banner dismissal
+      // ==========================================
+      const banner = document.getElementById('banner');
+      if (localStorage.getItem('cattymod-banner-dismissed2') === 'true') {
+        banner.style.display = 'none';
       }
 
-      localStorage.setItem('cattymod-video-tab', tab);
-    }
+      function dismissBanner() {
+        banner.style.display = 'none';
+        localStorage.setItem('cattymod-banner-dismissed2', 'true');
+      }
+      // ==========================================
+      // Video tabs
+      // ==========================================
+      const XDTUBE_VIDEO_URL = 'https://fast.wistia.net/embed/iframe/a241fa2j3l?web_component=true&seo=true';
 
-
-    // ==========================================
-    // Restore previously selected tab
-    // ==========================================
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const savedTab = localStorage.getItem('cattymod-video-tab');
-
-      switchCattyTab(
-        savedTab === 'intro' ? 'intro' : 'what'
-      );
-    });
-
-
-    // ==========================================
-    // Feature card animations
-    // ==========================================
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const cards = document.querySelectorAll('.cm-slide-fade');
-
-      const observerOptions = {
-        root: null,
-        threshold: 0.15
-      };
-
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry, index) => {
-          if (entry.isIntersecting) {
-            setTimeout(() => {
-              entry.target.classList.add('cm-visible');
-            }, index * 100);
-
-            obs.unobserve(entry.target);
+      function switchCattyTab(tab) {
+        const introPanel = document.getElementById('introPanel');
+        const whatPanel = document.getElementById('whatPanel');
+        const introTab = document.getElementById('introTab');
+        const whatTab = document.getElementById('whatTab');
+        const introVideo = document.getElementById('introVideo');
+        const isIntro = tab === 'intro';
+        introPanel.hidden = !isIntro;
+        whatPanel.hidden = isIntro;
+        introTab.classList.toggle('active', isIntro);
+        whatTab.classList.toggle('active', !isIntro);
+        introTab.setAttribute('aria-selected', String(isIntro));
+        whatTab.setAttribute('aria-selected', String(!isIntro));
+        if (isIntro) {
+          whatPanel.replaceChildren();
+          introVideo.play().catch(() => {});
+        } else {
+          introVideo.pause();
+          if (!whatPanel.querySelector('iframe')) {
+            const iframe = document.createElement('iframe');
+            iframe.width = '560';
+            iframe.height = '315';
+            iframe.src = XDTUBE_VIDEO_URL;
+            iframe.title = 'What is CattyMod?';
+            iframe.setAttribute('frameborder', '0');
+            iframe.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+            iframe.setAttribute('allowfullscreen', '');
+            iframe.style.width = '100%';
+            iframe.style.height = '100%';
+            iframe.style.display = 'block';
+            iframe.style.border = '0';
+            whatPanel.appendChild(iframe);
           }
-        });
-      }, observerOptions);
+        }
+        localStorage.setItem('cattymod-video-tab', tab);
+      }
+      // ==========================================
+      // Restore previously selected tab
+      // ==========================================
+      document.addEventListener('DOMContentLoaded', () => {
+        const savedTab = localStorage.getItem('cattymod-video-tab');
+        switchCattyTab(savedTab === 'intro' ? 'intro' : 'what');
+      });
+      // ==========================================
+      // Feature card animations
+      // ==========================================
+      document.addEventListener('DOMContentLoaded', () => {
+        const cards = document.querySelectorAll('.cm-slide-fade');
+        const observerOptions = {
+          root: null,
+          threshold: 0.15
+        };
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry, index) => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                entry.target.classList.add('cm-visible');
+              }, index * 100);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+        cards.forEach(card => observer.observe(card));
+      });
+    </script>
+    <script>
+      (() => {
+        let menuPlaceholder = null;
+        let originalMenuStyle = null;
+        let isOpen = false;
+        let currentAnimation = null;
 
-      cards.forEach(card => observer.observe(card));
-    });
-    
-</script>
-
-  
-<script>
-(() => {
-    let menuPlaceholder = null;
-    let originalMenuStyle = null;
-    let isOpen = false;
-    let currentAnimation = null;
-
-    function getTryItElements() {
-        return {
+        function getTryItElements() {
+          return {
             wrapper: document.querySelector(".try-it-wrapper"),
             button: document.querySelector(".try-it-dropdown-button"),
             menu: document.getElementById("tryItMenu")
-        };
-    }
-
-    // Always position the menu below the dropdown button.
-    function positionTryItMenu() {
-        const { wrapper, button, menu } = getTryItElements();
-
-        if (!wrapper || !button || !menu || !isOpen) return;
-
-        const buttonRect = button.getBoundingClientRect();
-        const wrapperRect = wrapper.getBoundingClientRect();
-        const menuWidth = menu.getBoundingClientRect().width;
-
-        // Align the menu with the Try it out button group.
-        let left = wrapperRect.left;
-
-        // Keep the menu inside the screen horizontally.
-        left = Math.max(
-            8,
-            Math.min(left, window.innerWidth - menuWidth - 8)
-        );
-
-        menu.style.setProperty("position", "fixed", "important");
-        menu.style.setProperty("top", `${buttonRect.bottom + 8}px`, "important");
-        menu.style.setProperty("left", `${left}px`, "important");
-        menu.style.setProperty("right", "auto", "important");
-        menu.style.setProperty("bottom", "auto", "important");
-        menu.style.setProperty("z-index", "2147483647", "important");
-    }
-
-    function animateMenu(menu, opening, onFinished) {
-        if (currentAnimation) {
-            currentAnimation.cancel();
-            currentAnimation = null;
+          };
+        }
+        // Always position the menu below the dropdown button.
+        function positionTryItMenu() {
+          const {
+            wrapper,
+            button,
+            menu
+          } = getTryItElements();
+          if (!wrapper || !button || !menu || !isOpen) return;
+          const buttonRect = button.getBoundingClientRect();
+          const wrapperRect = wrapper.getBoundingClientRect();
+          const menuWidth = menu.getBoundingClientRect().width;
+          // Align the menu with the Try it out button group.
+          let left = wrapperRect.left;
+          // Keep the menu inside the screen horizontally.
+          left = Math.max(8, Math.min(left, window.innerWidth - menuWidth - 8));
+          menu.style.setProperty("position", "fixed", "important");
+          menu.style.setProperty("top", `${buttonRect.bottom + 8}px`, "important");
+          menu.style.setProperty("left", `${left}px`, "important");
+          menu.style.setProperty("right", "auto", "important");
+          menu.style.setProperty("bottom", "auto", "important");
+          menu.style.setProperty("z-index", "2147483647", "important");
         }
 
-        const frames = opening
-            ? [
-                {
-                    opacity: 0,
-                    transform: "translateY(-10px) scale(0.96)"
-                },
-                {
-                    opacity: 1,
-                    transform: "translateY(0) scale(1)"
-                }
-            ]
-            : [
-                {
-                    opacity: 1,
-                    transform: "translateY(0) scale(1)"
-                },
-                {
-                    opacity: 0,
-                    transform: "translateY(-10px) scale(0.96)"
-                }
-            ];
-
-        currentAnimation = menu.animate(frames, {
+        function animateMenu(menu, opening, onFinished) {
+          if (currentAnimation) {
+            currentAnimation.cancel();
+            currentAnimation = null;
+          }
+          const frames = opening ? [{
+            opacity: 0,
+            transform: "translateY(-10px) scale(0.96)"
+          }, {
+            opacity: 1,
+            transform: "translateY(0) scale(1)"
+          }] : [{
+            opacity: 1,
+            transform: "translateY(0) scale(1)"
+          }, {
+            opacity: 0,
+            transform: "translateY(-10px) scale(0.96)"
+          }];
+          currentAnimation = menu.animate(frames, {
             duration: 220,
             easing: "cubic-bezier(0.16, 1, 0.3, 1)",
             fill: "both"
-        });
-
-        currentAnimation.onfinish = () => {
+          });
+          currentAnimation.onfinish = () => {
             currentAnimation = null;
             if (onFinished) onFinished();
-        };
-    }
+          };
+        }
 
-    function openTryItMenu() {
-        const { wrapper, button, menu } = getTryItElements();
-
-        if (!wrapper || !button || !menu || isOpen) return;
-
-        isOpen = true;
-
-        // Remember the menu's original location.
-        menuPlaceholder = document.createComment("Try It menu position");
-        menu.parentNode.insertBefore(menuPlaceholder, menu);
-
-        originalMenuStyle = menu.getAttribute("style");
-
-        // Activate the open CSS state.
-        wrapper.classList.add("open");
-
-        menu.style.setProperty("display", "block", "important");
-        menu.style.setProperty("visibility", "visible", "important");
-        menu.style.setProperty("opacity", "1", "important");
-        menu.style.setProperty("pointer-events", "auto", "important");
-
-        // Capture the menu's appearance before moving it.
-        const computed = getComputedStyle(menu);
-        const styles = [];
-
-        for (const property of computed) {
-            if (
-                property === "position" ||
-                property === "top" ||
-                property === "left" ||
-                property === "right" ||
-                property === "bottom" ||
-                property === "transform" ||
-                property === "opacity" ||
-                property === "visibility" ||
-                property === "pointer-events"
-            ) continue;
-
+        function openTryItMenu() {
+          const {
+            wrapper,
+            button,
+            menu
+          } = getTryItElements();
+          if (!wrapper || !button || !menu || isOpen) return;
+          isOpen = true;
+          // Remember the menu's original location.
+          menuPlaceholder = document.createComment("Try It menu position");
+          menu.parentNode.insertBefore(menuPlaceholder, menu);
+          originalMenuStyle = menu.getAttribute("style");
+          // Activate the open CSS state.
+          wrapper.classList.add("open");
+          menu.style.setProperty("display", "block", "important");
+          menu.style.setProperty("visibility", "visible", "important");
+          menu.style.setProperty("opacity", "1", "important");
+          menu.style.setProperty("pointer-events", "auto", "important");
+          // Capture the menu's appearance before moving it.
+          const computed = getComputedStyle(menu);
+          const styles = [];
+          for (const property of computed) {
+            if (property === "position" || property === "top" || property === "left" || property === "right" || property === "bottom" || property === "transform" || property === "opacity" || property === "visibility" || property === "pointer-events") continue;
             styles.push([
-                property,
-                computed.getPropertyValue(property),
-                computed.getPropertyPriority(property)
+              property,
+              computed.getPropertyValue(property),
+              computed.getPropertyPriority(property)
             ]);
-        }
-
-        // Move the menu outside the clipped hero section.
-        document.body.appendChild(menu);
-
-        // Preserve its appearance.
-        styles.forEach(([property, value, priority]) => {
+          }
+          // Move the menu outside the clipped hero section.
+          document.body.appendChild(menu);
+          // Preserve its appearance.
+          styles.forEach(([property, value, priority]) => {
             menu.style.setProperty(property, value, priority);
-        });
+          });
+          menu.style.setProperty("position", "fixed", "important");
+          menu.style.setProperty("z-index", "2147483647", "important");
+          menu.style.setProperty("display", "block", "important");
+          menu.style.setProperty("visibility", "visible", "important");
+          menu.style.setProperty("opacity", "1", "important");
+          menu.style.setProperty("pointer-events", "auto", "important");
+          menu.classList.add("portal-open");
+          // Position below the dropdown button.
+          positionTryItMenu();
+          // Keep the menu positioned correctly.
+          window.addEventListener("resize", positionTryItMenu);
+          window.addEventListener("scroll", positionTryItMenu, true);
+          // Opening animation.
+          animateMenu(menu, true);
+          button.setAttribute("aria-expanded", "true");
+        }
 
-        menu.style.setProperty("position", "fixed", "important");
-        menu.style.setProperty("z-index", "2147483647", "important");
-        menu.style.setProperty("display", "block", "important");
-        menu.style.setProperty("visibility", "visible", "important");
-        menu.style.setProperty("opacity", "1", "important");
-        menu.style.setProperty("pointer-events", "auto", "important");
-
-        menu.classList.add("portal-open");
-
-        // Position below the dropdown button.
-        positionTryItMenu();
-
-        // Keep the menu positioned correctly.
-        window.addEventListener("resize", positionTryItMenu);
-        window.addEventListener("scroll", positionTryItMenu, true);
-
-        // Opening animation.
-        animateMenu(menu, true);
-
-        button.setAttribute("aria-expanded", "true");
-    }
-
-    function restoreTryItMenu() {
-        const { wrapper, button, menu } = getTryItElements();
-
-        if (!wrapper || !menu) return;
-
-        if (menuPlaceholder && menuPlaceholder.parentNode) {
-            menuPlaceholder.parentNode.insertBefore(
-                menu,
-                menuPlaceholder
-            );
-
+        function restoreTryItMenu() {
+          const {
+            wrapper,
+            button,
+            menu
+          } = getTryItElements();
+          if (!wrapper || !menu) return;
+          if (menuPlaceholder && menuPlaceholder.parentNode) {
+            menuPlaceholder.parentNode.insertBefore(menu, menuPlaceholder);
             menuPlaceholder.remove();
-        }
-
-        menuPlaceholder = null;
-
-        // Restore original inline styles.
-        if (originalMenuStyle === null) {
+          }
+          menuPlaceholder = null;
+          // Restore original inline styles.
+          if (originalMenuStyle === null) {
             menu.removeAttribute("style");
-        } else {
+          } else {
             menu.setAttribute("style", originalMenuStyle);
-        }
-
-        menu.classList.remove("portal-open");
-        wrapper.classList.remove("open");
-
-        if (button) {
+          }
+          menu.classList.remove("portal-open");
+          wrapper.classList.remove("open");
+          if (button) {
             button.setAttribute("aria-expanded", "false");
+          }
+          originalMenuStyle = null;
         }
 
-        originalMenuStyle = null;
-    }
-
-    function closeTryItMenu() {
-        const { wrapper, button, menu } = getTryItElements();
-
-        if (!menu || !isOpen) return;
-
-        isOpen = false;
-
-        if (wrapper) wrapper.classList.remove("open");
-
-        if (button) {
+        function closeTryItMenu() {
+          const {
+            wrapper,
+            button,
+            menu
+          } = getTryItElements();
+          if (!menu || !isOpen) return;
+          isOpen = false;
+          if (wrapper) wrapper.classList.remove("open");
+          if (button) {
             button.setAttribute("aria-expanded", "false");
-        }
-
-        window.removeEventListener("resize", positionTryItMenu);
-        window.removeEventListener("scroll", positionTryItMenu, true);
-
-        // Animate first, then restore the menu.
-        animateMenu(menu, false, () => {
+          }
+          window.removeEventListener("resize", positionTryItMenu);
+          window.removeEventListener("scroll", positionTryItMenu, true);
+          // Animate first, then restore the menu.
+          animateMenu(menu, false, () => {
             restoreTryItMenu();
-        });
-    }
+          });
+        }
 
-    function toggleTryItDropdown(event) {
-        if (event) event.stopPropagation();
-
-        if (isOpen) {
+        function toggleTryItDropdown(event) {
+          if (event) event.stopPropagation();
+          if (isOpen) {
             closeTryItMenu();
-        } else {
+          } else {
             openTryItMenu();
+          }
         }
-    }
-
-    // Close when clicking outside.
-    document.addEventListener("click", (event) => {
-        if (!isOpen) return;
-
-        const { wrapper, menu } = getTryItElements();
-
-        if (
-            wrapper &&
-            !wrapper.contains(event.target) &&
-            menu &&
-            !menu.contains(event.target)
-        ) {
+        // Close when clicking outside.
+        document.addEventListener("click", (event) => {
+          if (!isOpen) return;
+          const {
+            wrapper,
+            menu
+          } = getTryItElements();
+          if (wrapper && !wrapper.contains(event.target) && menu && !menu.contains(event.target)) {
             closeTryItMenu();
-        }
-    });
-
-    // Close with Escape.
-    document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && isOpen) {
+          }
+        });
+        // Close with Escape.
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && isOpen) {
             closeTryItMenu();
-
-            const { button } = getTryItElements();
+            const {
+              button
+            } = getTryItElements();
             if (button) button.focus();
-        }
-    });
-
-    // Close after selecting an option.
-    document.addEventListener("click", (event) => {
-        if (!isOpen) return;
-
-        if (
-            event.target instanceof Element &&
-            event.target.closest(".try-it-option")
-        ) {
+          }
+        });
+        // Close after selecting an option.
+        document.addEventListener("click", (event) => {
+          if (!isOpen) return;
+          if (event.target instanceof Element && event.target.closest(".try-it-option")) {
             closeTryItMenu();
-        }
-    });
-
-    window.toggleTryItDropdown = toggleTryItDropdown;
-    window.openTryItMenu = openTryItMenu;
-    window.closeTryItMenu = closeTryItMenu;
-})();
-</script>
-
-
-</body>
+          }
+        });
+        window.toggleTryItDropdown = toggleTryItDropdown;
+        window.openTryItMenu = openTryItMenu;
+        window.closeTryItMenu = closeTryItMenu;
+      })();
+    </script>
+  </body>
 </html>
